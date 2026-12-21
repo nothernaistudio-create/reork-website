@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Document assistant demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#1f2327);--ink:light-dark(#111,#eef1f3);--mute:light-dark(#4b5560,#a7b0b8);--acc:#ff6a1a;--line:light-dark(#b9c2c9,#333a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:auto;padding:0 16px}
+header{padding-top:28px}
+h1{font:600 clamp(32px,5vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+header p{margin:0;color:var(--mute);max-width:66ch}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding-block:20px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+section{background:var(--panel);border-radius:6px;padding:18px}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1 1 220px;font:16px Inter,sans-serif;padding:12px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink)}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:var(--ink);color:var(--panel);cursor:pointer}
+button:focus-visible,input:focus-visible,.q:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.q{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:400;font-size:15px}
+#ans{border-top:1px solid var(--line);padding-top:14px;min-height:180px}
+#ans h2{font:600 20px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.cite{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:3px;background:var(--acc);color:#fff;font-weight:600;font-size:14px;cursor:pointer;border:0;min-height:32px}
+.pages{max-height:640px;overflow:auto}
+.pg{border-bottom:1px solid var(--line);padding:12px 4px;scroll-margin-top:8px}
+.pg b{display:block;font-family:"Inter Tight",Inter,sans-serif}
+.pg.hit{background:light-dark(#fff3f2,#2b1a19);outline:2px solid var(--acc)}
+.pg p{margin:4px 0 0;font-size:15px}
+small{color:var(--mute);font-size:13px}
+footer{padding-bottom:28px;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.pages{scroll-behavior:smooth}}
+</style></head><body>
+<header><h1>Ask your documents. Get the answer and the page.</h1>
+<p>A demo of the assistant I build for businesses: it reads your manuals, policies or price sheets, answers in plain words, and shows exactly where the answer came from.</p></header>
+<main>
+<section aria-label="Ask a question">
+<form id="f"><input id="ask" placeholder="Ask about the sample manual, e.g. how long before grouting?" aria-label="Your question"><button>Ask</button></form>
+<div class="qs" id="qs"></div>
+<div id="ans" aria-live="polite"><h2>Pick a question or type your own</h2><p>The answer appears here, with the page number. Tap the page to see the source on the right.</p></div>
+<small>Sample manual written for this demo. The four example answers were written by the AI assistant; typed questions here use a simple built-in search so the demo works for anyone without an account.</small>
+</section>
+<section aria-label="Sample manual"><b>Sample manual: Floor tile installation guide (6 pages)</b><div class="pages" id="pages"></div></section>
+</main>
+<footer><a href="../" style="color:inherit">&larr; Back to REORK AI</a> &middot; Built by REORK AI, Ontario, Canada. Your own version answers from your files and stays private to your team.</footer>
+<script>
+{
+const P=[
+["1","Before you start","Check the subfloor is flat within 3 mm over 3 m. Remove old adhesive and loose material. Store tiles and thinset in a heated room at 10 to 30 °C for 24 hours before work."],
+["2","Layout","Dry-lay a row of tiles both ways from the centre of the room. Adjust so cut pieces at the walls are at least half a tile wide. Snap chalk lines as your reference."],
+["3","Thinset and setting","Mix thinset to a peanut-butter consistency and let it slake 10 minutes. Use a 1/2 inch notched trowel for tiles over 30 cm. Back-butter large tiles. Check coverage by lifting a tile: aim for 95% on floors."],
+["4","Curing and grout","Wait at least 24 hours after setting before grouting, longer in cold rooms. Remove spacers. Use rubber grout or sanded grout for joints over 3 mm. Wipe haze with a damp sponge within 20 minutes."],
+["5","Movement joints","Leave a 6 mm gap at all walls and around fixed objects. Add soft joints every 6 m in each direction indoors, and every 3 m where there is direct sunlight or in-floor heat."],
+["6","Aftercare and warranty","Keep foot traffic off for 24 hours after grouting. Seal cement grout after 72 hours. The workmanship warranty is 2 years and does not cover cracks from subfloor movement."]];
+const A=[
+["How long do I wait before grouting?","Wait at least 24 hours after setting the tiles, and longer if the room is cold. Take the spacers out first.","4"],
+["How big should the gap at the walls be?","Leave 6 mm at every wall and around anything fixed, like posts or cabinets. That gap lets the floor move without cracking.","5"],
+["What trowel for big tiles?","For tiles over 30 cm, use a 1/2 inch notched trowel and also butter the back of each tile, so you reach about 95% coverage.","3"],
+["Does the warranty cover cracks?","The workmanship warranty lasts 2 years, but it does not cover cracks caused by the subfloor moving.","6"]];
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+$("pages").innerHTML=P.map(p=>`<div class="pg" id="p${p[0]}"><b>Page ${p[0]}: ${p[1]}</b><p>${p[2]}</p></div>`).join("");
+$("qs").innerHTML=A.map((a,i)=>`<button class="q" data-i="${i}">${a[0]}</button>`).join("");
+function show(q,text,pg){
+ document.querySelectorAll(".pg").forEach(e=>e.classList.remove("hit"));
+ $("ans").innerHTML=`<h2>${esc(q)}</h2><p>${esc(text)}</p>`+(pg?`<button class="cite" data-p="${pg}">Source: page ${pg}</button>`:"");
+ if(pg){$("p"+pg).classList.add("hit");$("p"+pg).scrollIntoView({block:"nearest"})}
+}
+const stop=new Set("a an the is it do i to of for and in on how what when where should my be at long".split(" "));
+function search(q){
+ const w=q.toLowerCase().match(/[a-z0-9]+/g)?.filter(x=>!stop.has(x))||[];
+ let best=null,score=0;
+ for(const p of P){const t=(p[1]+" "+p[2]).toLowerCase();let s=0;for(const x of w){const r=x.length>4?x.slice(0,x.length-1):x;if(t.includes(r))s++}if(s>score){score=s;best=p}}
+ if(!best)return show(q,"I couldn't find that in this manual. Your own assistant says the same instead of guessing.",null);
+ const sent=best[2].split(/(?<=\.)\s/).sort((a,b)=>w.filter(x=>b.toLowerCase().includes(x)).length-w.filter(x=>a.toLowerCase().includes(x)).length)[0];
+ show(q,sent,best[0]);
+}
+$("qs").addEventListener("click",e=>{const b=e.target.closest(".q");if(b){const a=A[b.dataset.i];show(a[0],a[1],a[2])}});
+$("ans").addEventListener("click",e=>{const b=e.target.closest(".cite");if(b)$("p"+b.dataset.p).scrollIntoView({block:"nearest"})});
+$("f").addEventListener("submit",e=>{e.preventDefault();const q=$("ask").value.trim();if(q)search(q)});
+}
+</script>
+
+</body></html>

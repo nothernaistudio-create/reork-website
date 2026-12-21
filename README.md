@@ -1,3 +1,9 @@
-# Closed digital-services website
+# reorkai.com
 
-The owner cancelled this side business on December 12, 2026. Its public offers, demos, catalogue pages and sales links have been removed. Do not recreate or republish them. The domain binding is retained to prevent an unclaimed custom domain.
+Website for REORK AI (AI helpers and automation for small businesses).
+Hosted free on GitHub Pages from the `main` branch. `CNAME` keeps the www.reorkai.com domain.
+
+- `index.html` – the one-page site
+- `demos/doc-assistant.html` – live document assistant demo (sample data only)
+
+Keep it simple. No personal, medical or money data on this site.
