@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alert watcher demo | REORK AI</title>
+<meta name="description" content="Try it: replay a sample day and see which problems get flagged, which blips get ignored, and what the alert says.">
+<link rel="canonical" href="https://www.reorkai.com/demos/alert-watcher.html">
+<style>
+:root{--bg:#0a0a0b;--panel:#141416;--line:#2b2b2f;--ink:#f4f2ef;--mute:#a9a9ae;--acc:#ff6a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.wrap{width:min(1240px,calc(100% - 32px));margin:auto}
+.carbon{background-color:#111113;background-image:
+ linear-gradient(27deg,#151517 5px,transparent 5px),
+ linear-gradient(207deg,#151517 5px,transparent 5px),
+ linear-gradient(27deg,#1d1d20 5px,transparent 5px),
+ linear-gradient(207deg,#1d1d20 5px,transparent 5px),
+ linear-gradient(90deg,#1b1b1e 10px,transparent 10px),
+ linear-gradient(#1d1d1f 25%,#1a1a1c 25%,#1a1a1c 50%,transparent 50%,transparent 75%,#242427 75%,#242427);
+ background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-weight:900;letter-spacing:.12em;font-size:19px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.brand i{font-style:normal;background:var(--acc);color:#0a0a0b;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;letter-spacing:0}
+.brand span{color:var(--acc)}
+.top a:last-child{color:var(--mute);font-size:15px}
+.intro{border-bottom:3px solid var(--acc);padding:40px 0 34px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.06;letter-spacing:-.03em;margin:0 0 12px;max-width:19em}
+.intro p:not(.sample){margin:0;color:#cfcfd3;max-width:64ch}
+.sample{display:inline-block;margin:0 0 14px;border:1px solid var(--acc);border-radius:6px;padding:3px 10px;font-size:14px;font-weight:700;color:var(--acc);background:#0a0a0b}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.hint{color:var(--mute);font-size:15px;margin:0 0 14px}
+button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #55555b;background:transparent;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.main{background:var(--acc);border-color:var(--acc);color:#0a0a0b}
+button.main:hover{background:#ff8640}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.real{margin:8px 0 48px}
+.real p{margin:0 0 14px;color:#cfcfd3;max-width:72ch}
+.real a{color:var(--acc);font-weight:700}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mute);font-size:14px}
+.bar{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.bar output{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;width:3.2em}
+input[type=range]{accent-color:var(--acc);width:100%;height:32px;margin:0;cursor:pointer}
+.bar input{flex:1}
+.bar a{color:var(--acc);font-weight:700;white-space:nowrap;font-size:15px}
+#alerts{scroll-margin-top:90px}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;padding:22px 0;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{padding:16px}
+.card.hot{border-color:var(--acc)}
+.card .r{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h3{margin:0;font-size:17px;line-height:1.3}
+.card .st{font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
+.card.hot .st{color:var(--acc)}
+.card .val{font-size:28px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+.plot{position:relative}
+svg{display:block;width:100%;height:110px;background:#0a0a0b;border-radius:6px;touch-action:pan-y}
+.ax{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin:4px 0 8px}
+.lim{display:block;font-size:15px;color:#cfcfd3}
+.lim b{color:var(--ink)}
+.log{list-style:none;margin:0;padding:0}
+.log li{border-top:1px solid var(--line);padding:12px 0}
+.log b{display:block}.log .a b::before{content:"\25B2  ";color:var(--acc)}.log .ok b::before{content:"\2713  ";color:var(--mute)}
+.log .ok{color:var(--mute)}.log p{margin:2px 0 0;font-size:15px;color:#cfcfd3}
+.sum{margin:0 0 14px;font-size:15px;color:#cfcfd3}
+.pat{margin:0 0 18px}
+@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.cards{grid-template-columns:minmax(0,1fr)}.bar{gap:10px}.bar output{font-size:20px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><i>R</i>REORK <span>AI</span></a><a href="../#demos">All demos</a></div></header>
+<div class="intro carbon"><div class="wrap">
+<p class="sample">Demo with made-up sample data</p>
+<h1>It watches all day. You hear about it only when it matters.</h1>
+<p>Play a made-up day at a small shop. When something passes its limit and stays there, you get one alert that says what is wrong and what to do. Move the limits to see the alerts change.</p>
+</div></div>
+<main class="wrap">
+<div class="bar"><button class="main" id="play">Play the day</button><input type="range" id="t" min="0" max="72" value="72" autocomplete="off" aria-label="Time of day"><output id="clock" for="t"></output><a href="#alerts" id="count"></a></div>
+<div class="two">
+<section aria-label="Things being watched"><div class="cards" id="cards"></div></section>
+<section class="panel" id="alerts" aria-label="Alerts">
+<h2>Alerts</h2>
+<p class="sum" id="sum"></p>
+<label class="lim pat">Alert after <b id="patv"></b><input type="range" id="pat" min="1" max="5" value="3" autocomplete="off"></label>
+<ul class="log" id="log"></ul>
+</section>
+</div>
+<section class="panel real">
+<h2>What your version would do</h2>
+<p>Watch the things you choose, such as a website, a spreadsheet, stock counts, an inbox or a sensor that is already online, and send you an email or a text when one needs attention. This demo replays a made-up day and does not send any messages.</p>
+<p><a href="mailto:info@reorkai.com?subject=Alert%20watcher%20question">Ask us about an alert watcher</a></p>
+</section>
+</main>
+<footer><div class="wrap">&copy; 2026 REORK AI · 1001853020 Ontario Inc. · Ontario, Canada</div></footer>
+<script>
+const $=id=>document.getElementById(id),N=73,STEP=10; // one reading every 10 minutes, 06:00 to 18:00
+const clock=i=>{const m=360+i*STEP;return String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const wob=(i,s)=>Math.sin(i*1.7+s)*.6+Math.sin(i*.61+s*2)*.4; // repeatable wobble, so every visit shows the same day
+const ramp=(i,a,b,c,d)=>i<a||i>d?0:i<b?(i-a)/(b-a):i<=c?1:(d-i)/(d-c);
+const make=f=>[...Array(N)].map((_,i)=>f(i));
+const S=[
+ {name:"Walk-in cooler",unit:" °C",dp:1,dir:1,limit:5,min:3,max:10,step:.5,top:10,
+  data:make(i=>i===19?6.3:3.4+wob(i,1)*.4+ramp(i,42,50,54,60)*4.9),tip:"Check that the door is shut. Move stock if it keeps rising."},
+ {name:"Website load time",unit:" sec",dp:1,dir:1,limit:3,min:1,max:8,step:.5,top:8,
+  data:make(i=>.9+wob(i,2)*.2+ramp(i,30,32,35,37)*5.2),tip:"Open the site yourself, then contact the web host if it is still slow."},
+ {name:"Shipping boxes left",unit:"",dp:0,dir:-1,limit:40,min:10,max:120,step:5,top:200,
+  data:make(i=>190-i*2.35-(wob(i,0)+1)*1.1),tip:"Order more boxes today."},
+ {name:"Orders waiting to ship",unit:"",dp:0,dir:1,limit:15,min:4,max:20,step:1,top:20,
+  data:make(i=>4+ramp(i,8,38,44,72)*8+wob(i,3)*1.2),tip:"Put another person on packing."}
+];
+S.forEach(s=>s.data=s.data.map(v=>+v.toFixed(s.dp)));
+const over=(s,v)=>s.dir>0?v>s.limit:v<s.limit,fmt=(s,v)=>v.toFixed(s.limit%1||s.dp?1:0)+s.unit;
+
+// One alert per problem: it must last `need` readings in a row, and clears the same way.
+function check(s,need){
+  const ev=[];let on=false,run=0;
+  s.data.forEach((v,i)=>{
+    if(over(s,v)!==on){if(++run>=need){on=!on;ev.push({i,s,v,on,from:i-run+1});run=0}}
+    else{if(run&&!on)ev.push({i,blip:true});run=0}
+  });
+  return ev;
+}
+$("cards").innerHTML=S.map((s,k)=>`<div class="panel card" id="c${k}"><div class="r"><h3>${s.name}</h3><span class="st"></span></div><div class="val"></div>
+<div class="plot"><svg viewBox="0 0 720 110" preserveAspectRatio="none" role="img" aria-label="${s.name} through the day"></svg></div>
+<div class="ax" aria-hidden="true"><span>06:00</span><span>12:00</span><span>18:00</span></div>
+<label class="lim">Alert ${s.dir>0?"above":"below"} <b></b><input type="range" data-k="${k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.limit}" autocomplete="off"></label></div>`).join("");
+
+function draw(){
+  const t=+$("t").value,need=+$("pat").value,y=(s,v)=>(104-v/s.top*98).toFixed(1),all=[];
+  $("clock").textContent=clock(t);$("t").setAttribute("aria-valuetext",clock(t));
+  $("patv").textContent=need===1?"1 bad reading":`${need} bad readings in a row`;
+  S.forEach((s,k)=>{
+    const ev=check(s,need).filter(e=>e.i<=t),real=ev.filter(e=>!e.blip),hot=real.length>0&&real[real.length-1].on,c=$("c"+k);
+    all.push(...ev);
+    let bands="";real.forEach((e,j)=>{if(e.on){const end=real[j+1]?real[j+1].from:t;bands+=`<rect x="${e.from*10}" y="0" width="${Math.max(4,(end-e.from)*10)}" height="110" fill="#ff6a1a" opacity=".32"/>`}});
+    c.classList.toggle("hot",hot);
+    c.querySelector(".st").textContent=hot?"▲ Needs attention":"✓ OK";
+    c.querySelector(".val").textContent=fmt(s,s.data[t]);
+    c.querySelector(".lim b").textContent=fmt(s,s.limit);
+    c.querySelector("input").setAttribute("aria-valuetext",fmt(s,s.limit));
+    c.querySelector("svg").innerHTML=`${bands}<line x1="0" x2="720" y1="${y(s,s.limit)}" y2="${y(s,s.limit)}" stroke="#ff6a1a" stroke-width="1.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+<polyline points="${s.data.slice(0,t+1).map((v,i)=>i*10+","+y(s,v)).join(" ")}" fill="none" stroke="#e6e6ea" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+<line x1="${t*10}" x2="${t*10}" y1="0" y2="110" stroke="#8d8d93" vector-effect="non-scaling-stroke"/>`;
+  });
+  const alerts=all.filter(e=>e.on).length,blips=all.filter(e=>e.blip).length;
+  $("sum").textContent=`${(t+1)*S.length} readings checked. ${alerts} alert${alerts===1?"":"s"}. ${blips} short blip${blips===1?"":"s"} ignored.`;
+  $("count").textContent=`${alerts} alert${alerts===1?"":"s"}`;
+  const list=all.filter(e=>!e.blip).sort((a,b)=>b.i-a.i);
+  $("log").innerHTML=list.map(e=>e.on
+    ?`<li class="a"><b>${clock(e.i)} ${e.s.name}: ${fmt(e.s,e.v)}</b><p>${e.s.dir>0?"Above":"Below"} your limit of ${fmt(e.s,e.s.limit)} since ${clock(e.from)}. ${e.s.tip}</p></li>`
+    :`<li class="ok"><b>${clock(e.i)} ${e.s.name}: back to normal</b></li>`).join("")||`<li class="ok"><b>Nothing needs you right now</b></li>`;
+}
+let timer=0;
+function stop(){clearInterval(timer);timer=0;$("play").textContent="Play the day"}
+$("play").onclick=()=>{
+  if(timer)return stop();
+  if(+$("t").value>=N-1)$("t").value=0;
+  $("play").textContent="Pause";draw();
+  timer=setInterval(()=>{$("t").value=+$("t").value+1;draw();if(+$("t").value>=N-1)stop()},170);
+};
+$("t").oninput=()=>{stop();draw()};$("pat").oninput=draw;
+$("cards").addEventListener("input",e=>{S[e.target.dataset.k].limit=+e.target.value;draw()});
+// Point at or tap a chart to jump to that time
+$("cards").addEventListener("pointerdown",jump);$("cards").addEventListener("pointermove",e=>{if(e.pointerType==="mouse")jump(e)});
+function jump(e){const g=e.target.closest("svg");if(!g||(timer&&e.type==="pointermove"))return;const r=g.getBoundingClientRect();stop();$("t").value=Math.round((e.clientX-r.left)/r.width*(N-1));draw()}
+draw();
+</script>
+</body>
+</html>

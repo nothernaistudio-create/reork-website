@@ -52,6 +52,9 @@ h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.03em;line-height:1.1;margin:0
 .card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:10px;padding:26px}
 .card h3{margin:0 0 8px;font-size:21px;line-height:1.25}
 .card p{margin:0;color:#c6c6cb}
+.demo{display:flex;flex-direction:column;text-decoration:none}
+.demo:hover{border-color:var(--acc)}
+.demo span{margin-top:auto;padding-top:16px;color:var(--acc);font-weight:700}
 .work{display:grid;gap:18px}
 .job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px}
 .job h3{margin:0 0 6px;font-size:23px;line-height:1.2}
@@ -80,7 +83,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <body>
 <header class="top"><div class="wrap nav">
   <a class="brand" href="/"><i>R</i>REORK <span>AI</span></a>
-  <nav><a href="#services">Services</a><a href="#work">Our work</a><a href="#how">How we work</a><a href="#company">Company</a></nav>
+  <nav><a href="#services">Services</a><a href="#demos">Demos</a><a href="#work">Our work</a><a href="#how">How we work</a><a href="#company">Company</a></nav>
   <a class="btn" href="#contact">Contact</a>
 </div></header>
 
@@ -105,6 +108,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
+<section id="demos"><div class="wrap">
+  <h2>Try our demos</h2>
+  <p class="sub">Three small working examples. They run in your browser on made-up sample data, with no sign-up.</p>
+  <div class="grid">
+    <a class="card demo" href="demos/daily-report.html"><h3>Automatic daily report</h3><p>Messy orders go in, a clear one-page report comes out. Edit the data and watch the report change.</p><span>Open the report demo</span></a>
+    <a class="card demo" href="demos/alert-watcher.html"><h3>Alert watcher</h3><p>Replay a shop's day. It flags real problems, ignores short blips and says what to do next.</p><span>Open the watcher demo</span></a>
+    <a class="card demo" href="demos/doc-assistant.html"><h3>Document assistant</h3><p>Ask a question about a sample tile manual and see the page the answer came from.</p><span>Open the document demo</span></a>
+  </div>
+</div></section>
+
 <section id="work" class="carbon"><div class="wrap">
   <h2>Work we've built</h2>
   <p class="sub">Real systems built and running in 2026. Client names and private data are left out.</p>
@@ -124,10 +137,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="job">
       <div><p class="kind">Cleanup</p><h3>Full business system cleanup</h3><p>Years of messy files, databases, cloud servers and old software, sorted one area at a time.</p></div>
       <ul><li>Cloud database cut from 578 MB to 321 MB, with about 148,000 rows backed up first.</li><li>Unused servers and scheduled jobs found and switched off.</li><li>PC files sorted, and loose password files moved to one locked folder.</li><li>Nothing deleted without a backup and the owner's yes.</li></ul>
-    </div>
-    <div class="job">
-      <div><p class="kind">Live demo</p><h3>Document assistant</h3><p>Try it now: ask a question about a sample tile installation manual.</p></div>
-      <ul><li>Answers in plain words and highlights the page the answer came from.</li><li>Says "not found" instead of guessing.</li><li><a href="demos/doc-assistant.html">Open the document assistant demo →</a></li></ul>
     </div>
   </div>
 </div></section>

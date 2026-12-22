@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automatic daily report demo | REORK AI</title>
+<meta name="description" content="Try it: messy order data goes in, a clear one-page daily report comes out. Runs in your browser on sample data.">
+<link rel="canonical" href="https://www.reorkai.com/demos/daily-report.html">
+<style>
+:root{--bg:#0a0a0b;--panel:#141416;--line:#2b2b2f;--ink:#f4f2ef;--mute:#a9a9ae;--acc:#ff6a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.wrap{width:min(1240px,calc(100% - 32px));margin:auto}
+.carbon{background-color:#111113;background-image:
+ linear-gradient(27deg,#151517 5px,transparent 5px),
+ linear-gradient(207deg,#151517 5px,transparent 5px),
+ linear-gradient(27deg,#1d1d20 5px,transparent 5px),
+ linear-gradient(207deg,#1d1d20 5px,transparent 5px),
+ linear-gradient(90deg,#1b1b1e 10px,transparent 10px),
+ linear-gradient(#1d1d1f 25%,#1a1a1c 25%,#1a1a1c 50%,transparent 50%,transparent 75%,#242427 75%,#242427);
+ background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-weight:900;letter-spacing:.12em;font-size:19px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.brand i{font-style:normal;background:var(--acc);color:#0a0a0b;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;letter-spacing:0}
+.brand span{color:var(--acc)}
+.top a:last-child{color:var(--mute);font-size:15px}
+.intro{border-bottom:3px solid var(--acc);padding:40px 0 34px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.06;letter-spacing:-.03em;margin:0 0 12px;max-width:19em}
+.intro p:not(.sample){margin:0;color:#cfcfd3;max-width:64ch}
+.sample{display:inline-block;margin:0 0 14px;border:1px solid var(--acc);border-radius:6px;padding:3px 10px;font-size:14px;font-weight:700;color:var(--acc);background:#0a0a0b}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.hint{color:var(--mute);font-size:15px;margin:0 0 14px}
+button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #55555b;background:transparent;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.main{background:var(--acc);border-color:var(--acc);color:#0a0a0b}
+button.main:hover{background:#ff8640}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.real{margin:8px 0 48px}
+.real p{margin:0 0 14px;color:#cfcfd3;max-width:72ch}
+.real a{color:var(--acc);font-weight:700}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mute);font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;padding:26px 0 22px;align-items:start}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#0a0a0b}
+textarea{display:block;width:100%;height:600px;resize:vertical;background:#0a0a0b;color:#dcdce0;border:1px solid #55555b;border-radius:8px;padding:12px;font:16px/1.6 ui-monospace,Consolas,Menlo,monospace;white-space:pre;overflow:auto}
+.scroll{overflow:auto;max-height:600px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.scroll th,.scroll td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.scroll th{position:sticky;top:0;background:#1d1d20}
+.scroll td.n,.scroll th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll tr.off td{color:#8d8d93}
+[hidden]{display:none!important}
+.paper{background:#fff;color:#161616;border-radius:4px;padding:30px;--o:#c94a00}
+.paper .hd{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid #161616;padding-bottom:8px;font-size:14px;color:#4a4a4f}
+.paper .hd b{color:#161616}
+.paper .lead{font-size:clamp(21px,2.4vw,26px);line-height:1.25;font-weight:750;letter-spacing:-.015em;margin:18px 0}
+.paper dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.paper dt{font-size:14px;color:#55555a}
+.paper dd{margin:0;font-size:24px;font-weight:750}
+.paper h3{font-size:16px;margin:20px 0 8px}
+.bars{display:flex;gap:8px;height:150px;align-items:flex-end;border-bottom:1px solid #9a9a9f}
+.bars div{flex:1;max-width:64px;margin:auto;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.bars i{display:block;background:#a5a5ab;border-radius:4px 4px 0 0;min-height:2px}
+.bars .now i{background:var(--o)}.bars .now{font-weight:750}
+.days{display:flex;gap:8px;font-size:13px;color:#55555a}.days span{flex:1;text-align:center}
+.paper td{padding:6px 0;border-bottom:1px solid #ddd}.paper td+td{text-align:right;font-variant-numeric:tabular-nums}
+.paper ul{margin:0;padding-left:20px}.paper li{margin:0 0 5px}
+.paper .fix{font-size:14px;color:#4a4a4f;margin:0}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}textarea,.scroll{height:auto;max-height:340px}textarea{height:300px}}
+@media(max-width:480px){.paper{padding:20px 16px}.paper dd{font-size:20px}.bars div{font-size:12px}}
+@media print{@page{margin:14mm}body{background:#fff}.top,.intro,.in,.real,footer,.act{display:none!important}.two{display:block;padding:0}.paper{padding:0}.bars i,.paper{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><i>R</i>REORK <span>AI</span></a><a href="../#demos">All demos</a></div></header>
+<div class="intro carbon"><div class="wrap">
+<p class="sample">Demo with made-up sample data</p>
+<h1>Messy data in. One clear page out.</h1>
+<p>These orders have mixed-up dates, repeated lines and missing numbers. The report fixes what it safely can, adds up the day, and lists what a person should check.</p>
+</div></div>
+<main class="wrap">
+<div class="two">
+<section class="panel in" aria-label="Messy data">
+<h2>The messy data going in</h2>
+<p class="hint">Change a number, delete a line or break something. The report updates as you type. Nothing you type leaves this page.</p>
+<div class="tabs"><button id="tRaw" aria-pressed="true">Messy</button><button id="tClean" aria-pressed="false">Cleaned up</button><button id="reset">Reset sample</button></div>
+<textarea id="raw" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Messy order data, editable">order,date,customer,item,qty,total,status
+1041,2026-03-13,Customer 104,Shipping boxes,40,$96.00,paid
+1042,3/13/2026,cust 107,work gloves,24,"$168.00",PAID
+1043,Mar 13 2026,Customer 112,Stretch wrap,6,150,unpaid
+1044,2026-03-13,CUST-101,LABEL ROLLS,10,$120.00,paid
+1045,14-Mar-26,customer 109,Packing tape,36,90.00 CAD,pd
+1046,2026-03-14,Customer 104,boxes (shipping),30,$72,paid
+1047,3/15/2026,Cust 115,Work Gloves,12,$84.00,paid
+1048,2026-03-16,Customer 101,Shipping boxes,80,"$192.00",paid
+1049,Mar 16 2026,cust 107,tape - packing,48,$120.00,Paid
+1050,16-Mar-26,Customer 118,Stretch wrap,8,$200,paid
+1050,16-Mar-26,Customer 118,Stretch wrap,8,$200,paid
+1051,3/16/2026,CUST-112,Label rolls,5,$60.00,cancelled
+1052,2026-03-17,Customer 109,work gloves,36,$252.00,paid
+1053,Mar 17 2026,customer 104,Shipping boxes,50,120,paid
+1054,3/17/2026,Customer 121,Label rolls,8,,paid
+1055,17-Mar-26,cust 115,Stretch wrap,4,$100.00,UNPAID
+1056,2026-03-18,CUST-107,Packing tape,60,$150.00,paid
+1057,3/18/2026,Customer 101,WORK GLOVES,18,"$126.00",paid
+1058,Mar 18 2026,Customer 118,Shipping boxes,70,$168,pd
+1059,sometime wed,cust 112,Label rolls,6,$72.00,paid
+1060,2026-03-19,Customer 104,Stretch wrap,10,$250.00,paid
+1061,3/19/2026,cust 109,Shipping boxes,60,144.00 CAD,paid
+1061,2026-03-19,Customer 109,shipping boxes,60,$144.00,Paid
+1062,19-Mar-26,CUST-121,work gloves,30,$210.00,unpaid
+1063,Mar 19 2026,Customer 115,Label rolls,75,"$900.00",paid
+1064,2026-03-19,customer 107,tape packing,20,$50,paid</textarea>
+<div class="scroll" id="clean" tabindex="0" role="region" aria-label="Cleaned data" hidden></div>
+</section>
+<section aria-label="Finished report">
+<article class="paper" id="rep"></article>
+<p class="act"><button class="main" id="print">Print or save as PDF</button></p>
+</section>
+</div>
+<section class="panel real">
+<h2>What your version would do</h2>
+<p>Run by itself every morning: pick up the files or spreadsheet you already use, clean them with rules we agree on, and email you one page. Anything it can't read is listed for a person to check. It never fills in a guess.</p>
+<p><a href="mailto:info@reorkai.com?subject=Daily%20report%20question">Ask us about a daily report</a></p>
+</section>
+</main>
+<footer><div class="wrap">&copy; 2026 REORK AI · 1001853020 Ontario Inc. · Ontario, Canada</div></footer>
+<script>
+const $=id=>document.getElementById(id),SAMPLE=$("raw").value;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const money=n=>new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD",minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n);
+const MON="jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+const COLS=["order","date","customer","item","qty","total","status"];
+const ITEMS=[["glove","Work gloves"],["tape","Packing tape"],["box","Shipping boxes"],["label","Label rolls"],["wrap","Stretch wrap"]];
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+const dayName=(d,o)=>new Date(d+"T12:00:00Z").toLocaleDateString("en-CA",{timeZone:"UTC",...o});
+
+// Split one line on commas, respecting "quoted, values"
+function split(line){
+  const out=[];let cur="",q=false;
+  for(let i=0;i<line.length;i++){const c=line[i];
+    if(c==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}
+    else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}
+  out.push(cur);return out.map(s=>s.trim());
+}
+// Returns YYYY-MM-DD, or null when the date can't be read. Slash dates are month/day/year.
+function readDate(s){
+  let y,m,d,r;
+  if(r=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))[,y,m,d]=r;
+  else if(r=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))[,m,d,y]=r;
+  else if(r=s.match(/^([a-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})$/i)){y=r[3];d=r[2];m=MON.indexOf(r[1].toLowerCase())+1}
+  else if(r=s.match(/^(\d{1,2})[- ]([a-z]{3})[a-z]*[- ](\d{2}|\d{4})$/i)){d=r[1];m=MON.indexOf(r[2].toLowerCase())+1;y=r[3].length===2?"20"+r[3]:r[3]}
+  else return null;
+  const iso=`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`,t=new Date(iso+"T12:00:00Z");
+  return !isNaN(t)&&t.toISOString().slice(0,10)===iso?iso:null;
+}
+function readMoney(s){const t=s.replace(/cad|\$|,|\s/gi,"");return /^\d+(\.\d+)?$/.test(t)?+t:null}
+
+function clean(text){
+  const lines=text.split(/\r?\n/).filter(l=>l.trim()),head=split(lines.shift()||"").map(h=>h.toLowerCase());
+  const missing=COLS.filter(c=>!head.includes(c));
+  if(missing.length)return{error:"The first line must name these columns: "+COLS.join(", ")+". Missing: "+missing.join(", ")+"."};
+  const fixes={dates:0,amounts:0,names:0,dupes:0},rows=[],seen=new Map();
+  for(const line of lines){
+    const v=split(line),r={};COLS.forEach(c=>r[c]=v[head.indexOf(c)]??"");
+    const o={order:r.order,date:readDate(r.date),rawDate:r.date,total:readMoney(r.total),rawTotal:r.total,note:"",counted:true};
+    const num=r.customer.match(/^cust(?:omer)?[\s-]*(\d+)$/i);o.customer=num?"Customer "+num[1]:r.customer;
+    const hit=ITEMS.find(([k])=>r.item.toLowerCase().includes(k));o.item=hit?hit[1]:r.item||"Unnamed item";
+    o.qty=/^\d+$/.test(r.qty)?+r.qty:null;
+    const s=r.status.toLowerCase();
+    o.status=/^(paid|pd)$/.test(s)?"Paid":s==="unpaid"?"Unpaid":/^cancel/.test(s)?"Cancelled":r.status||"Unknown";
+    if(v.length!==head.length)o.bad=`has ${plural(v.length,"value")} instead of ${head.length}`;
+    else if(!o.date)o.bad=r.date?`has a date we can't read ("${r.date}")`:"has no date";
+    else if(o.total===null)o.bad=r.total?`has a total we can't read ("${r.total}")`:"has no total";
+    const key=[o.date,o.customer,o.item,o.qty,o.total,o.status].join("|");
+    if(o.order&&seen.has(o.order)){
+      if(seen.get(o.order)===key){fixes.dupes++;continue}
+      o.bad="appears twice with different details. Only the first one is counted";
+    }else if(o.order)seen.set(o.order,key);
+    if(o.date&&o.date!==r.date)fixes.dates++;
+    if(o.total!==null&&String(o.total)!==r.total)fixes.amounts++;
+    if(o.customer!==r.customer||o.item!==r.item||o.status!==r.status)fixes.names++;
+    if(o.bad){o.counted=false;o.note="Needs a person"}
+    else if(o.status==="Cancelled"){o.counted=false;o.note="Not counted"}
+    rows.push(o);
+  }
+  return{rows,fixes};
+}
+
+function build(){
+  const c=clean($("raw").value),fail=m=>{$("rep").innerHTML=`<p class="lead">No report yet</p><p>${esc(m)}</p>`;$("clean").innerHTML=""};
+  if(c.error)return fail(c.error);
+  const good=c.rows.filter(r=>r.counted);
+  if(!good.length)return fail("There are no orders that can be counted.");
+  const today=good.map(r=>r.date).sort().pop(),sum=a=>a.reduce((t,r)=>t+r.total,0);
+  const days=[...Array(7)].map((_,i)=>{const t=new Date(today+"T12:00:00Z");t.setUTCDate(t.getUTCDate()-6+i);const d=t.toISOString().slice(0,10);return{d,v:sum(good.filter(r=>r.date===d))}});
+  const mine=good.filter(r=>r.date===today),sales=sum(mine),avg=days.slice(0,6).reduce((t,x)=>t+x.v,0)/6;
+  const pct=avg?Math.round((sales/avg-1)*100):null;
+  const items={};mine.forEach(r=>items[r.item]=(items[r.item]||0)+r.total);
+  const top=Object.entries(items).sort((a,b)=>b[1]-a[1]);
+  const sorted=good.map(r=>r.total).sort((a,b)=>a-b),k=sorted.length,mid=(sorted[(k-1)>>1]+sorted[k>>1])/2;
+  const look=[];
+  const big=mine.filter(r=>k>4&&r.total>3*mid);
+  big.forEach(r=>look.push(`Order ${r.order} (${r.customer}, ${money(r.total)}) is much larger than usual. It is counted, but confirm it.`));
+  good.filter(r=>r.status==="Unpaid"&&(new Date(today)-new Date(r.date))/864e5>=3).forEach(r=>look.push(`Order ${r.order} (${r.customer}, ${money(r.total)}) is still unpaid after ${Math.round((new Date(today)-new Date(r.date))/864e5)} days.`));
+  c.rows.filter(r=>r.bad).forEach(r=>look.push(`${r.order?"Order "+r.order:"A line with no order number"} ${r.bad}.${r.bad.includes("twice")?"":" Left out of the totals."}`));
+  const max=Math.max(...days.map(x=>x.v),1),wd=dayName(today,{weekday:"long"});
+  const trend=pct===null?"":pct===0?", the same as the average of the six days before":`, ${Math.abs(pct)}% ${pct>0?"above":"below"} the average of the six days before`;
+  const f=c.fixes,did=[[f.dates,"date","put in one format"],[f.amounts,"amount","tidied"],[f.names,"line","with names or status made consistent"],[f.dupes,"duplicate","removed"]].filter(x=>x[0]).map(x=>`${plural(x[0],x[1])} ${x[2]}`);
+  const cancelled=c.rows.filter(r=>r.status==="Cancelled"&&!r.bad).length;if(cancelled)did.push(plural(cancelled,"cancelled order")+" left out");
+  $("rep").innerHTML=`<div class="hd"><b>Daily sales report</b><span>Sample data</span></div>
+<p class="lead">${wd}'s sales were ${money(sales)}${trend}.${big.length&&big.length<mine.length?` Without the unusually large ${big.length>1?"orders":"order"}, they were ${money(sales-sum(big))}.`:""}</p>
+<dl><div><dt>Orders</dt><dd>${mine.length}</dd></div><div><dt>Average order</dt><dd>${money(Math.round(sales/mine.length))}</dd></div><div><dt>Not paid yet</dt><dd>${money(sum(mine.filter(r=>r.status==="Unpaid")))}</dd></div></dl>
+<h3>Needs a look (${look.length})</h3>${look.length?`<ul>${look.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p>Nothing today.</p>"}
+<h3>Sales, last 7 days</h3>
+<div class="bars" role="img" aria-label="${days.map(x=>dayName(x.d,{weekday:"long"})+" "+money(x.v)).join(", ")}">${days.map(x=>`<div${x.d===today?' class="now"':""}>${money(Math.round(x.v))}<i style="height:${x.v/max*122}px"></i></div>`).join("")}</div>
+<div class="days" aria-hidden="true">${days.map(x=>`<span>${dayName(x.d,{weekday:"short"})}</span>`).join("")}</div>
+<h3>What sold on ${dayName(today,{weekday:"long",month:"long",day:"numeric"})}</h3>
+<table>${top.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${money(v)}</td></tr>`).join("")}</table>
+<h3>Cleaned up automatically</h3><p class="fix">${did.length?did.join(", ")+".":"Nothing needed fixing."}</p>`;
+  $("clean").innerHTML=`<table><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Item</th><th class="n">Qty</th><th class="n">Total</th><th>Status</th><th>Note</th></tr></thead><tbody>${c.rows.map(r=>`<tr${r.counted?"":' class="off"'}><td>${esc(r.order)}</td><td>${esc(r.date||r.rawDate||"missing")}</td><td>${esc(r.customer)}</td><td>${esc(r.item)}</td><td class="n">${r.qty??"?"}</td><td class="n">${r.total===null?esc(r.rawTotal||"missing"):money(r.total)}</td><td>${esc(r.status)}</td><td>${r.note}</td></tr>`).join("")}</tbody></table>`;
+}
+function tab(cleaned){$("raw").hidden=cleaned;$("clean").hidden=!cleaned;$("tRaw").setAttribute("aria-pressed",!cleaned);$("tClean").setAttribute("aria-pressed",cleaned)}
+$("tRaw").onclick=()=>tab(false);$("tClean").onclick=()=>tab(true);
+$("reset").onclick=()=>{$("raw").value=SAMPLE;tab(false);build()};
+$("raw").oninput=build;$("print").onclick=()=>print();
+build();
+</script>
+</body>
+</html>
