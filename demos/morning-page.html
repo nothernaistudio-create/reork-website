@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Morning page demo | REORK AI</title>
+<meta name="description" content="Sample of a self-made morning page for a small business, with made-up numbers.">
+<link rel="canonical" href="https://www.reorkai.com/demos/morning-page.html">
+<link rel="icon" href="../assets/logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#e9eaec;--ink:#111;--soft:#4d5055;--line:#c3c6ca;--card:#fff;--hot:#ff4f00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Geist,system-ui,sans-serif;padding:max(16px,4vw)}
+main{max-width:960px;margin:auto;background:var(--card);padding:clamp(20px,5vw,56px)}
+p{margin:0}.s,small{font-size:15px;color:var(--soft)}ul{list-style:none;margin:0;padding:0}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;font-weight:600;margin:6px 0 16px}
+#lead{font-size:clamp(19px,2.4vw,22px);line-height:1.4;max-width:62ch;margin-bottom:22px;text-wrap:pretty}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 48px}
+.parts h3{font-size:19px;font-weight:600;margin:0 0 8px}
+.parts li{padding:10px 0;border-top:1px solid var(--line)}
+.parts b{font-weight:600}
+.parts .look{border-left:4px solid var(--hot);padding-left:12px}
+.about{border-top:1px solid var(--line);margin-top:32px;padding-top:16px}
+@media print{body{background:none;padding:0}main{max-width:none;padding:0}.parts>div{break-inside:avoid}}
+</style></head><body>
+<nav style="max-width:960px;margin:0 auto 12px;font:600 15px Geist,system-ui,sans-serif"><a href="../" style="color:#111">&larr; REORK AI</a> &middot; <a href="../#demos" style="color:#111">All demos</a></nav>
+<main><small>Sample. This bakery and its numbers are made up.</small>
+<section id="morning"><h1 id="mh"></h1><p id="lead"></p><div class="parts" id="parts"></div></section>
+<p class="about s">The real one makes itself every morning from your own files. Nobody presses a button. <a href="mailto:info@reorkai.com?subject=Morning%20page%20question" style="color:#ff4f00;font-weight:600">Ask us about a morning page</a></p></main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function showDaily(p){
+  $('morning').hidden=!p;if(!p)return;
+  const d=new Date(p.day+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric'});
+  $('mh').textContent=(p.late?'Last morning page, ':'This morning, ')+d;
+  $('lead').textContent=(p.late?["Today's page did not get made. Tell Main Brain."]:p.lead).join(' ');
+  $('parts').replaceChildren(...p.parts.map(x=>{
+    const u=el('ul'),b=el('div');
+    u.append(...x.lines.map(l=>{const li=el('li',l.look?'look':'');li.append(l.note?el('b','',l.text):el('span','',l.text));if(l.note)li.append(el('div','s',l.note));return li}));
+    if(x.more)u.append(el('li','s','And '+x.more+' more.'));
+    b.append(el('h3','',x.title),u);return b}));
+}
+showDaily({"day": "2026-03-13", "late": false, "lead": ["2 things to look at. First: Order 71 has no phone number, so nobody can call about pickup.", "46 orders came in yesterday."], "parts": [{"more": 0, "lines": [{"look": false, "note": null, "text": "46 orders, up from 41 last Thursday."}, {"look": false, "note": null, "text": "$1,102 in sales, up from $971 last Thursday."}, {"look": false, "note": "36 boxes.", "text": "Sourdough loaf sold best"}], "title": "Yesterday's orders"}, {"more": 0, "lines": [{"look": true, "note": "Order 71 has no phone number, so nobody can call about pickup.", "text": "Dana P., 6 boxes of butter tarts"}], "title": "Orders with a problem"}, {"more": 0, "lines": [{"look": true, "note": "Bread flour runs out in about 1 day. The next delivery is Tuesday.", "text": "Bread flour: 38 kg left"}], "title": "Stock"}, {"more": 0, "lines": [{"look": false, "note": "From the repair shop, 6 days so far.", "text": "New oven door seal"}, {"look": false, "note": "From the flour supplier, 2 days so far.", "text": "Price list for spring"}], "title": "Waiting on others"}, {"more": 0, "lines": [{"look": false, "note": "Came in. 3 dates and 1 double order cleaned up.", "text": "Online orders"}, {"look": false, "note": "Came in.", "text": "Stock count"}, {"look": false, "note": "Came in.", "text": "Till sales"}], "title": "Files this page reads"}], "made_at": "2026-03-13T11:00:00+00:00"});
+}
+</script></body></html>
