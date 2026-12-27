@@ -49,25 +49,26 @@ h1,h2,h3{font-family:var(--head);font-stretch:112%;font-weight:800;letter-spacin
 header.top{position:sticky;top:0;z-index:10;background:#0a0a0bea;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--head);font-stretch:112%;font-weight:800;font-size:20px;letter-spacing:.08em}
-.brand img{width:36px;height:36px;border-radius:8px}
+.brand img{height:32px;width:auto}
 .brand span{color:var(--acc)}
 .nav nav{display:flex;gap:26px;font-size:15px;color:var(--mute)}
 .nav nav a{text-decoration:none}.nav nav a:hover{color:var(--ink)}
 .nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 420px at 78% 40%,#ff6a1a2e,transparent 70%),linear-gradient(90deg,#0a0a0b 25%,#0a0a0bb0 55%,#0a0a0b40)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding:84px 0 92px}
-.hero h1{font-size:clamp(40px,5.6vw,70px);line-height:1.02;margin:0 0 22px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:center;padding:56px 0 64px}
+.hero h1{font-size:clamp(38px,4.8vw,62px);line-height:1.02;margin:0 0 22px}
 .hero h1 em{font-style:normal;color:var(--acc)}
 .hero p.lead{font-size:20px;color:#cfd0d4;margin:0 0 30px;max-width:560px}
 .row{display:flex;gap:12px;flex-wrap:wrap}
-.case{position:relative;aspect-ratio:1/1}
-.case figure{position:absolute;margin:0;border-radius:12px;overflow:hidden;border:1px solid #3a3b40;box-shadow:0 30px 80px #000c;background:#000}
-.case figure::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#ffffff14,transparent 40%);pointer-events:none}
-.case .f1{width:80%;left:0;top:2%;z-index:1}
-.case .f2{width:64%;right:0;top:36%;z-index:2;border-color:var(--acc)}
-.case .f3{width:50%;left:4%;bottom:2%;z-index:3}
-.case figcaption{position:absolute;right:10px;top:10px;z-index:2;background:#0a0a0bdd;color:var(--ink);font-size:13px;font-weight:600;padding:4px 10px;border-radius:5px;border-left:3px solid var(--acc)}
+.live{background:#0f0f11;border:1px solid #3a3b40;border-radius:14px;box-shadow:0 30px 90px #000c,0 0 0 1px #ff6a1a22;overflow:hidden}
+.tabs{display:flex;gap:4px;padding:8px;background:#161618;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:none;font:600 14px Inter,system-ui,sans-serif;color:var(--mute);background:transparent;border:1px solid transparent;border-radius:7px;padding:0 14px;min-height:40px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:#0a0a0b;background:var(--acc)}
+#liveframe{display:block;width:100%;height:560px;border:0;background:#0a0a0b}
+.livenote{margin:0;padding:10px 14px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.livenote a{color:var(--acc);font-weight:700;text-decoration:none}
 .strip{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:38px;color:#c4c5ca;font-size:15px}
 .strip b{color:var(--ink)}
 .strip span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--acc);border-radius:2px;margin-right:9px;transform:translateY(-1px)}
@@ -135,14 +136,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  .hero::before{background:radial-gradient(500px 360px at 70% 80%,#ff6a1a2a,transparent 70%),#0a0a0bc0}
  section{padding:64px 0}
 }
-@media(max-width:520px){.nav .btn{display:none}}
+@media(max-width:520px){.nav .btn{display:none}#liveframe{height:520px}}
 @media(min-width:961px) and (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.demo{transition:none}.demo:hover{transform:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap nav">
-  <a class="brand" href="/"><img src="assets/logo.png" alt="" width="36" height="36">REORK <span>AI</span></a>
+  <a class="brand" href="/"><img src="assets/logo.svg" alt="REORK AI" width="182" height="32"></a>
   <nav><a href="#start">Where to start</a><a href="#demos">Showroom</a><a href="#build">What we build</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
   <a class="btn" href="#contact">Tell us what you need</a>
 </div></header>
@@ -152,15 +153,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div>
     <p class="eyebrow">AI automation for small businesses · Ontario, Canada</p>
     <h1>AI that does <em>real work</em> for your business.</h1>
-    <p class="lead">Morning reports that make themselves. Alerts that watch things for you. Assistants that know your documents. Tell us the job in plain words and we tell you straight if we can build it.</p>
-    <div class="row"><a class="btn" href="#contact">Tell us what you need</a><a class="ghost" href="#demos">Walk the showroom</a></div>
+    <p class="lead">Don't take our word for it. These tools are working right now. Try one. Then tell us your job in plain words and we tell you straight if we can build it.</p>
+    <div class="row"><a class="btn" href="#contact">Tell us what you need</a><a class="ghost" href="#demos">See all demos</a></div>
     <div class="strip"><span><b>Fixed price</b> before work starts</span><span><b>You own it</b> on your accounts</span><span><b>100% online</b></span></div>
   </div>
-  <div class="case" aria-label="Screens from our live demos">
-    <figure class="f1"><img src="assets/daily-report.jpg" alt="Automatic daily report demo" width="1200" height="750"><figcaption>Daily report</figcaption></figure>
-    <figure class="f2"><img src="assets/alert-watcher.jpg" alt="Alert watcher demo" width="1200" height="750"><figcaption>Alert watcher</figcaption></figure>
-    <figure class="f3"><img src="assets/morning-page.jpg" alt="Morning page demo" width="1200" height="750"><figcaption>Morning page</figcaption></figure>
-  </div>
+  <div class="live" id="live">
+    <div class="tabs" role="tablist" aria-label="Live demos">
+      <button role="tab" aria-selected="true" data-src="demos/daily-report.html">Daily report</button>
+      <button role="tab" aria-selected="false" data-src="demos/alert-watcher.html">Alert watcher</button>
+      <button role="tab" aria-selected="false" data-src="demos/doc-assistant.html">Ask a document</button>
+      <button role="tab" aria-selected="false" data-src="demos/morning-page.html">Morning page</button>
+    </div>
+    <iframe id="liveframe" src="demos/daily-report.html" title="Live demo" loading="eager"></iframe>
+    <p class="livenote">Live, with made-up sample data. Click around, type, break it. <a id="liveopen" href="demos/daily-report.html">Open full screen →</a></p>
+  </div></div>
 </div></div>
 
 <section id="start"><div class="wrap">
@@ -296,6 +302,11 @@ f.addEventListener('submit',e=>{
   location.href='mailto:info@reorkai.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
   msg.style.color='';msg.textContent='Your email app should open now. If it does not, email info@reorkai.com.';
 });
+}
+{
+const tabs=[...document.querySelectorAll('.tabs button')],fr=document.getElementById('liveframe'),op=document.getElementById('liveopen');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(t=>t.setAttribute('aria-selected',t===b));fr.src=b.dataset.src;op.href=b.dataset.src}));
+document.querySelector('.tabs').addEventListener('keydown',e=>{const i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');const n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n===null)return;const t=tabs[(n+tabs.length)%tabs.length];t.focus();t.click()});
 }
 </script>
 </body>
