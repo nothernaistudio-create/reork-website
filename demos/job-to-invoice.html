@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job to invoice demo | REORK AI</title>
+<meta name="description" content="Demo with made-up customers: type a job, get the invoice, approve it, and see payment reminders.">
+<link rel="canonical" href="https://www.reorkai.com/demos/job-to-invoice.html">
+<link rel="icon" href="../assets/logo.png">
+<meta name="description" content="Try it: say what you did, get the invoice, say yes, and let the system follow up on the payment. Made-up customers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--panel:#141416;--line:#2b2b2f;--ink:#f4f2ef;--mute:#b0b0b5;--acc:#ff6a1a;--head:Archivo,"Arial Black",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.wrap{width:min(1240px,calc(100% - 32px));margin:auto}
+[hidden]{display:none!important}
+.carbon{background-color:#111113;background-image:linear-gradient(27deg,#151517 5px,transparent 5px),linear-gradient(207deg,#151517 5px,transparent 5px),linear-gradient(27deg,#1d1d20 5px,transparent 5px),linear-gradient(207deg,#1d1d20 5px,transparent 5px),linear-gradient(90deg,#1b1b1e 10px,transparent 10px),linear-gradient(#1d1d1f 25%,#1a1a1c 25%,#1a1a1c 50%,transparent 50%,transparent 75%,#242427 75%,#242427);background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font:800 20px/1 var(--head);color:var(--ink);text-decoration:none}
+.brand b{font-size:1.4em}.brand span{color:var(--acc);margin-left:.3em}
+.top a:last-child{color:var(--mute);font-size:15px;padding:10px 0}
+.intro{border-bottom:3px solid var(--acc);padding:26px 0 24px}
+h1{font:800 clamp(30px,4.6vw,48px)/1.05 var(--head);letter-spacing:-.02em;margin:0 0 10px}
+.intro p{margin:0;color:#d2d2d6;max-width:64ch}
+.intro .sample{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:10px}
+h2{font:700 21px/1.2 var(--head);margin:0 0 8px}
+.hint{color:var(--mute);font-size:15px;margin:0 0 12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;padding:24px 0;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{font-size:15px;font-weight:700;min-height:44px;padding:6px 16px;border-radius:8px;border:1px solid #55555b;background:transparent;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.main{background:var(--acc);border-color:var(--acc);color:#0a0a0b}
+button.main:hover{background:#ff8640}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{display:block;width:100%;height:178px;resize:vertical;margin:12px 0;background:#0a0a0b;border:1px solid #55555b;border-radius:8px;padding:12px;font-size:17px;line-height:1.6}
+select,input{min-height:44px;background:#0a0a0b;border:1px solid #55555b;border-radius:8px;padding:6px 10px;font-size:16px}
+.tax{font-size:15px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.ask{margin:14px 0 0;padding:14px;border-radius:8px;background:#24160d;border:1px solid var(--acc)}
+.ask p{margin:0 0 10px;font-weight:600}
+.ask input{width:110px}
+.paper{background:#fff;color:#161616;border-radius:4px;padding:26px 28px}
+.paper header{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid #161616;padding-bottom:12px}
+.paper header div:last-child{text-align:right}
+.paper b.big{font:800 20px/1.2 var(--head);display:block}
+.paper small{font-size:14px;color:#55555a;display:block}
+.paper .to{margin:16px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:7px 0;border-bottom:1px solid #ddd;text-align:left;vertical-align:top;font-weight:400}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+tfoot td{border:0;padding:4px 0}
+tfoot tr:last-child td{font-size:22px;font-weight:700;padding-top:10px}
+.mem{display:block;color:#a63c00;font-size:14px}
+.yes{margin:16px 0 0}.yes p{margin:0;color:var(--mute);font-size:15px;flex:1 1 200px}
+.money{border-top:1px solid var(--line);padding:26px 0 10px}
+.clock{justify-content:space-between;margin-bottom:14px}.clock h2{margin:0}
+.note{font-size:clamp(19px,2.4vw,24px);line-height:1.35;font-weight:600;margin:0 0 18px;max-width:46ch}
+.mail{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 12px}
+.mail b{display:block}.mail p{white-space:pre-line;margin:8px 0 14px;color:#dcdce0;font-size:16px}
+.inv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 216px;gap:6px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.inv small{display:block;color:var(--mute);font-size:14px}
+.inv .amt{font-variant-numeric:tabular-nums;font-weight:700}
+.late{color:#ff9a66}.paid{color:#a9d6a0}
+.inv details{grid-column:1/-1;font-size:14px;color:var(--mute)}.inv summary{cursor:pointer;padding:6px 0}
+.inv ul{margin:4px 0;padding-left:18px}
+.real{margin:20px 0 40px}.real p{margin:0 0 12px;color:#d2d2d6;max-width:70ch}.real a{color:var(--acc);font-weight:700}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.paper{padding:20px 16px}.panel{padding:16px}.inv{grid-template-columns:minmax(0,1fr) auto}.inv .row{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../assets/logo.svg" alt="REORK AI" style="height:26px;width:auto;display:block"></a><a href="../#demos">All demos</a></div></header>
+<div class="intro carbon"><div class="wrap">
+<p class="sample">Working demo, made-up customers. Nothing is really emailed.</p>
+<h1>Job done. Invoice out. Payment chased.</h1>
+<p>Say what you did, the way you'd tell someone. The invoice makes itself, waits for your yes, and the system keeps an eye on the money.</p>
+</div></div>
+<main class="wrap">
+<div class="two">
+<section class="panel">
+<h2>Say what you did</h2>
+<p class="hint">Pick a job or type your own. One thing per line.</p>
+<div class="row" id="ex"></div>
+<textarea id="job" aria-label="What you did" spellcheck="false"></textarea>
+<label class="tax" for="tax">Sales tax <select id="tax"><option value="1300">13%</option><option value="500">5%</option><option value="0">None</option></select></label>
+<div id="ask" aria-live="polite"></div>
+</section>
+<section aria-label="Invoice">
+<article class="paper" id="paper"></article>
+<div class="row yes" id="yes"></div>
+</section>
+</div>
+<section class="money">
+<div class="row clock"><h2 id="day"></h2><div class="row"><button id="d1">Next day</button><button id="d7">Skip a week</button><button id="reset">Start over</button></div></div>
+<p class="note" id="note" aria-live="polite"></p>
+<div id="mails"></div>
+<div id="list"></div>
+</section>
+<section class="panel real">
+<h2>Your version</h2>
+<p>We build it around the programs you already use, with your prices, your words and your rules for reminders. Nothing goes to a customer until you say yes.</p>
+<p><a href="mailto:info@reorkai.com?subject=Job%20to%20invoice%20system">Tell us how you do it today: info@reorkai.com</a></p>
+</section>
+</main>
+<script>
+// ENGINE START: plain rules, no page code, tested by test.js. Money is whole cents. It asks when it isn't sure, it never guesses.
+const Engine = (() => {
+  const REMIND = [3, 10], CALL = 21;            // days late: friendly mail, firmer mail, then the owner phones
+  const money = c => (c < 0 ? '-$' : '$') + (Math.abs(c) / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const num = (s, places) => {                  // exact reading: "4.505" with 2 places is refused, not rounded
+    const m = String(s).trim().replace(/^\$\s*/, '').match(/^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?$/);
+    if (!m) return null;
+    const f = (m[2] || '').replace(/0+$/, '');
+    if (f.length > places) return null;
+    const n = Number(m[1].replace(/,/g, '')) * 10 ** places + Number(f.padEnd(places, '0') || 0);
+    return n <= 1e9 ? n : null;
+  };
+  const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const gap = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const key = s => plain(s).trim().split(/\s+/).map(w => w.length > 3 && !w.endsWith('ss') ? w.replace(/s$/, '') : w).join(' ');
+  const said = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { month: 'long', day: 'numeric', timeZone: 'UTC' });
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+  function readJob(text, customers, prices, taxBp) {
+    const out = { customer: null, title: '', lines: [], ask: [], taxBp };
+    const N = '\\$?\\s?(\\d[\\d,]*(?:\\.\\d+)?)', TAIL = '(?:\\s*(?:each|apiece|(?:an?|per|\\/)\\s*[a-z]+))?';
+    const unclear = c => out.ask.push({ type: 'clear', text: `I can't read "${c}" for sure. Can you write it another way, like "3 hours at 65"?` });
+    const add = (name, qty, price, amount, more) => out.lines.push({ name: cap(name), qty, price, amount, ...more });
+    for (let c of String(text).split(/[\n;]+|,(?!\d{3}(?!\d))/)) {
+      c = c.trim().replace(/[.\s]+$/, '');
+      if (!c) continue;
+      if (!out.customer) {
+        const hit = customers.find(x => plain(c).includes(plain(x.name)));
+        if (hit) {
+          out.customer = hit;
+          const at = plain(c).indexOf(plain(hit.name));
+          c = (c.slice(0, at) + c.slice(at + hit.name.length)).replace(/^[\s:.-]+|[\s:.-]+$/g, '');
+          if (!c) continue;
+          if (!/^\$?\d/.test(c)) { out.title = out.title || cap(c); continue; }
+        }
+      }
+      let m;
+      if ((m = c.match(new RegExp(`^(?:minus |less |take )?${N} off(?: for)?\\s*(.*)$`, 'i')))) {
+        const v = num(m[1], 2);
+        v === null ? unclear(c) : add('Discount' + (m[2] ? ', ' + m[2] : ''), null, null, -v);
+      } else if ((m = c.match(new RegExp(`^(\\d[\\d,]*(?:\\.\\d+)?)\\s*(.+?)\\s+(?:at|@)\\s*${N}${TAIL}$`, 'i')))) {
+        const q = num(m[1], 2), p = num(m[3], 2);
+        q === null || p === null ? unclear(c) : add(m[2], q, p, Math.round(q * p / 100));
+      } else if ((m = c.match(/^(.+?)\s+(?:for\s+)?\$\s?(\d[\d,]*(?:\.\d+)?)$/i))) {
+        const v = num(m[2], 2);
+        v === null ? unclear(c) : add(m[1], null, null, v);
+      } else if ((m = c.match(/^(\d[\d,]*(?:\.\d+)?)\s*([^\d$]+)$/))) {
+        const q = num(m[1], 2), k = key(m[2]);
+        if (q === null) unclear(c);
+        else if (k in prices) add(m[2], q, prices[k], Math.round(q * prices[k] / 100), { remembered: true });
+        else out.ask.push({ type: 'price', key: k, text: `What do you charge for one of "${m[2].trim()}"?` });
+      } else if (/\d/.test(c) && out.title) unclear(c);
+      else if (!out.title) out.title = cap(c);
+      else {
+        const k = 'job:' + key(c);
+        if (k in prices) add(c, null, null, prices[k], { remembered: true });
+        else out.ask.push({ type: 'price', key: k, text: `How much for "${c}"? Type 0 if it's included.` });
+      }
+    }
+    if (!out.customer) out.ask.unshift({ type: 'customer', text: 'Who is this for?' });
+    out.subtotal = out.lines.reduce((t, l) => t + l.amount, 0);
+    if (out.subtotal < 0) out.ask.push({ type: 'clear', text: 'The discount is bigger than the work. Which number is right?' });
+    out.tax = Math.max(0, Math.round(out.subtotal * taxBp / 10000));
+    out.total = out.subtotal + out.tax;
+    out.ready = !out.ask.length && out.lines.length > 0 && out.total > 0;
+    return out;
+  }
+
+  const paid = i => i.payments.reduce((t, p) => t + p.cents, 0);
+  const owed = i => i.total - paid(i);
+  const log = (s, i, t) => i.log.push({ day: s.day, text: t });
+  const find = (s, no) => { const i = s.invoices.find(x => x.no === no); if (!i) throw new Error('No invoice ' + no); return i; };
+
+  // The owner says yes to one exact amount. The invoice gets its number and can't change any more.
+  function approve(s, draft, cents) {
+    if (!draft.ready) throw new Error('This invoice still has open questions.');
+    if (cents !== draft.total) throw new Error('The yes was for a different amount.');
+    const doc = Object.freeze(JSON.parse(JSON.stringify({ customer: draft.customer, title: draft.title, lines: draft.lines, subtotal: draft.subtotal, taxBp: draft.taxBp, tax: draft.tax, total: draft.total })));
+    const i = { no: s.next++, doc, total: doc.total, date: s.day, due: addDays(s.day, doc.customer.terms), sent: null, payments: [], reminded: 0, called: false, log: [] };
+    s.invoices.unshift(i); log(s, i, 'You said yes to ' + money(cents) + '. Invoice made final.');
+    s.mails.push({ id: ++s.ids, no: i.no, kind: 'invoice', level: 0 });
+    return i;
+  }
+  function mailText(s, m) {
+    const i = find(s, m.no), who = i.doc.customer.contact, late = gap(i.due, s.day), left = money(owed(i));
+    if (m.kind === 'invoice') return { subject: `Invoice ${i.no}, ${money(i.total)}`, body: `Hi ${who},\n\nHere is the invoice for ${i.doc.title ? '"' + i.doc.title + '"' : 'the work'}: ${money(i.total)}, due ${said(i.due)}.\n\nThank you!` };
+    const part = paid(i) ? `Thanks for the ${money(paid(i))} so far. ` : '';
+    return m.level === 1
+      ? { subject: `Quick reminder: invoice ${i.no}`, body: `Hi ${who},\n\n${part}Invoice ${i.no} was due ${said(i.due)} and ${left} is still open. If it's already on the way, just ignore this.\n\nThank you!` }
+      : { subject: `Invoice ${i.no} is ${late} days late`, body: `Hi ${who},\n\n${part}Invoice ${i.no} is now ${late} days late, with ${left} open. Can you tell me which day it will be paid? If something is wrong with it, tell me and I'll sort it out.` };
+  }
+  function send(s, id) {
+    const m = s.mails.find(x => x.id === id);
+    if (!m) throw new Error('That mail is gone.');
+    const i = find(s, m.no);
+    if (m.kind === 'invoice') { i.sent = s.day; log(s, i, 'Invoice sent.'); }
+    else { i.reminded = m.level; log(s, i, m.level === 1 ? 'Friendly reminder sent.' : 'Firmer reminder sent.'); }
+    s.mails = s.mails.filter(x => x !== m);
+  }
+  function later(s, id) {
+    const m = s.mails.find(x => x.id === id);
+    if (!m || m.kind === 'invoice') return;
+    const i = find(s, m.no); i.quiet = addDays(s.day, 3); log(s, i, 'You said not now. It asks again in 3 days.');
+    s.mails = s.mails.filter(x => x !== m);
+  }
+  function pay(s, no, cents) {
+    const i = find(s, no);
+    if (!i.sent) throw new Error('This invoice has not been sent yet.');
+    if (!(Number.isInteger(cents) && cents > 0 && cents <= owed(i))) throw new Error('That is more than is owed.');
+    i.payments.push({ day: s.day, cents });
+    log(s, i, money(cents) + ' came in. ' + (owed(i) ? money(owed(i)) + ' still open.' : 'Paid in full.'));
+    if (!owed(i)) s.mails = s.mails.filter(m => m.no !== no);
+  }
+  function nextDay(s) {
+    s.day = addDays(s.day, 1);
+    for (const i of s.invoices) {
+      const late = gap(i.due, s.day);
+      if (!i.sent || !owed(i) || late < REMIND[0] || (i.quiet && s.day < i.quiet)) continue;
+      if (late >= CALL) {
+        if (!i.called) { i.called = true; s.mails = s.mails.filter(m => m.no !== i.no); log(s, i, 'No more mails. Time to phone them.'); }
+        continue;
+      }
+      const level = Math.min(late >= REMIND[1] ? 2 : 1, i.reminded + 1), open = s.mails.find(m => m.no === i.no);
+      if (level <= i.reminded || open) continue;
+      s.mails.push({ id: ++s.ids, no: i.no, kind: 'reminder', level }); log(s, i, 'Reminder written. It waits for your yes.');
+    }
+  }
+  function status(s, i) {
+    if (!owed(i)) return ['Paid', 'paid'];
+    if (!i.sent) return ['Waiting for your yes to send', ''];
+    const late = gap(i.due, s.day);
+    if (i.called) return [late + ' days late. Phone them', 'late'];
+    return late > 0 ? [late + (late === 1 ? ' day late' : ' days late'), 'late'] : [late === 0 ? 'Due today' : 'Due in ' + -late + (late === -1 ? ' day' : ' days'), ''];
+  }
+  function note(s) {
+    const open = s.invoices.filter(i => i.sent && owed(i)), late = open.filter(i => i.due < s.day), sum = l => l.reduce((t, i) => t + owed(i), 0);
+    const w = s.mails.length, call = open.filter(i => i.called).map(i => i.doc.customer.name);
+    return (open.length ? `${money(sum(open))} is on its way to you. ` + (late.length ? `${money(sum(late))} of it is late. ` : 'Nothing is late. ') : 'Everybody has paid. ')
+      + (call.length ? `Phone ${call.join(' and ')} today. ` : '')
+      + (w ? `${w} ${w === 1 ? 'mail waits' : 'mails wait'} for your yes.` : 'Nothing waits for you.');
+  }
+  return { said, readJob, approve, mailText, send, later, pay, nextDay, status, note, money, num, owed, addDays, gap };
+})();
+// ENGINE END
+</script>
+<script>
+{
+const E = Engine, $ = id => document.getElementById(id), H = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const CUSTOMERS = [
+  { name: 'Maple Street Dental', contact: 'Dana', terms: 14 },
+  { name: 'Harbour Café', contact: 'Sam', terms: 7 },
+  { name: 'Cedar Property Group', contact: 'Robin', terms: 30 }];
+const EXAMPLES = [
+  ['New floor', 'Maple Street Dental, new floor in the waiting room\n120 tiles at 4.50\n6 hours at 65\nMaterials $240'],
+  ['Uses your price', 'Harbour Café, fixed the leaking taps\n3 hours\n2 tap cartridges at 18.75\n$20 off'],
+  ['Asks you', 'Cedar Property Group, fence repair\n8 boards\n5 hours\nTook away the old fence']];
+const now = new Date(), today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+let S, draft, done;                              // done = number of the invoice on the paper once it is final
+const nice = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+function start() {
+  S = { day: E.addDays(today, -16), next: 1038, ids: 0, invoices: [], mails: [], prices: { hour: 6500 } };
+  const old = (text, back) => { S.day = E.addDays(today, -back); const d = E.readJob(text, CUSTOMERS, S.prices, 1300), i = E.approve(S, d, d.total); E.send(S, S.mails[0].id); return i; };
+  const a = old('Maple Street Dental, new door frames\n10 hours', 16);
+  old('Harbour Café, patio repair\n14 hours\nMaterials $310', 10);
+  old('Cedar Property Group, hallway paint\n22 hours\nPaint $185', 5);
+  S.day = E.addDays(today, -3); E.pay(S, a.no, a.total);
+  S.day = E.addDays(today, -1); E.nextDay(S); $('tax').value = '1300'; $('job').value = EXAMPLES[0][1]; done = null; draw();
+}
+function draw() {
+  draft = E.readJob($('job').value, CUSTOMERS, S.prices, Number($('tax').value));
+  const fin = done && S.invoices.find(i => i.no === done), d = fin ? fin.doc : draft;
+  $('ask').innerHTML = fin ? '' : draft.ask.map((q, n) => `<div class="ask"><p>${H(q.text)}</p>${q.type === 'customer' ? '<div class="row">' + CUSTOMERS.map((c, k) => `<button data-who="${k}">${H(c.name)}</button>`).join('') + '</div>'
+    : q.type === 'price' ? `<form class="row" data-key="${H(q.key)}"><label for="p${n}">$</label><input id="p${n}" inputmode="decimal" autocomplete="off" aria-label="${H(q.text)}"><button class="main">Remember it</button></form>` : ''}</div>`).join('');
+  $('paper').innerHTML = `<header><div><b class="big">Northside Repairs</b><small>Made-up business</small></div><div><b class="big">${fin ? 'Invoice ' + fin.no : 'Draft'}</b><small>${fin ? 'Due ' + E.said(fin.due) : 'Not final yet'}</small></div></header>
+    <p class="to"><b>${d.customer ? H(d.customer.name) : 'Customer?'}</b><br>${H(d.title)}</p>
+    <table><tbody>${d.lines.map(l => `<tr><td>${H(l.name)}${l.qty !== null ? `<small>${l.qty / 100} × ${E.money(l.price)}</small>` : ''}${l.remembered && !fin ? '<span class="mem">Your price, remembered</span>' : ''}</td><td>${E.money(l.amount)}</td></tr>`).join('') || '<tr><td>No work written down yet</td><td></td></tr>'}</tbody>
+    <tfoot><tr><td>Subtotal</td><td>${E.money(d.subtotal)}</td></tr>${d.taxBp ? `<tr><td>Sales tax ${d.taxBp / 100}%</td><td>${E.money(d.tax)}</td></tr>` : ''}<tr><td>To pay</td><td>${E.money(d.total)}</td></tr></tfoot></table>`;
+  $('yes').innerHTML = fin ? `<p>Final. It can't be changed any more. The mail is ready below.</p><button id="again">Another job</button>`
+    : draft.ready ? `<button class="main" id="ok">Yes, ${E.money(draft.total)} is right</button><p>It gets its number only after your yes.</p>` : `<p>${draft.ask.length ? 'It never guesses. Answer the question and the invoice is ready.' : 'Write down some work first.'}</p>`;
+  $('day').textContent = nice(S.day); $('note').textContent = E.note(S);
+  $('mails').innerHTML = S.mails.map(m => { const t = E.mailText(S, m); return `<div class="mail"><b>${H(t.subject)}</b><p>${H(t.body)}</p><div class="row"><button class="main" data-send="${m.id}">Yes, send it</button>${m.kind === 'reminder' ? `<button data-later="${m.id}">Not now</button>` : ''}</div></div>`; }).join('');
+  $('list').innerHTML = S.invoices.map(i => { const [t, c] = E.status(S, i), left = E.owed(i), half = Math.round(left / 2);
+    return `<div class="inv"><div>${H(i.doc.customer.name)}<small>Invoice ${i.no}, ${H(i.doc.title)}</small></div><div><span class="amt">${E.money(left || i.total)}</span><small class="${c}">${t}</small></div>
+    <div class="row">${i.sent && left ? `<button data-pay="${i.no}" data-c="${left}">They paid</button>${half < left ? `<button data-pay="${i.no}" data-c="${half}">Paid half</button>` : ''}` : ''}</div>
+    <details><summary>What happened</summary><ul>${i.log.map(l => `<li>${E.said(l.day)}: ${H(l.text)}</li>`).join('')}</ul></details></div>`; }).join('');
+}
+$('ex').innerHTML = EXAMPLES.map((e, n) => `<button data-ex="${n}">${e[0]}</button>`).join('');
+const type = t => { $('job').value = t; done = null; draw(); };
+$('job').oninput = $('tax').onchange = () => { done = null; draw(); };
+document.addEventListener('submit', e => { e.preventDefault(); const f = e.target, i = f.querySelector('input'), v = E.num(i.value, 2);
+  if (v === null) { i.value = ''; i.placeholder = 'like 4.50'; i.focus(); return; } S.prices[f.dataset.key] = v; draw(); });
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.ex) type(EXAMPLES[d.ex][1]);
+  else if (d.who) type(CUSTOMERS[d.who].name + '\n' + $('job').value);
+  else if (b.id === 'ok') { done = E.approve(S, draft, draft.total).no; draw(); }
+  else if (b.id === 'again') { type(''); $('job').focus(); }
+  else if (d.send) { E.send(S, Number(d.send)); draw(); }
+  else if (d.later) { E.later(S, Number(d.later)); draw(); }
+  else if (d.pay) { E.pay(S, Number(d.pay), Number(d.c)); draw(); }
+  else if (b.id === 'd1') { E.nextDay(S); draw(); }
+  else if (b.id === 'd7') { for (let k = 0; k < 7; k++) E.nextDay(S); draw(); }
+  else if (b.id === 'reset') start(); });
+start();
+const hot = window.claude?.hot, back = d => { if (d && d.S) { S = d.S; done = d.done; $('job').value = d.job; $('tax').value = d.tax; draw(); } };
+hot?.snapshot?.(() => ({ S, done, job: $('job').value, tax: $('tax').value }));
+hot?.ready ? hot.ready(back) : back(hot?.data);
+}
+</script>
+</body>
+</html>
