@@ -75,6 +75,13 @@ header.top{position:sticky;top:0;z-index:10;background:#0a0a0bea;backdrop-filter
 section{padding:88px 0;border-bottom:1px solid var(--line)}
 h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:0 0 14px}
 .sub{color:var(--mute);margin:0 0 40px;max-width:680px;font-size:18px}
+.proof{background:linear-gradient(180deg,#120b07,#0a0a0b 70%);border-top:1px solid #ff6a1a55}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:f}
+.flow li{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 20px;counter-increment:f}
+.flow li::before{content:counter(f);display:block;font-family:var(--head);font-weight:800;font-size:30px;line-height:1;color:var(--acc);margin-bottom:12px}
+.flow b{display:block;font-family:var(--head);font-stretch:112%;font-size:19px;margin-bottom:6px}
+.flow span{color:#c4c5ca;font-size:16px}
+.proofline{margin:30px 0 0;font-size:20px;font-weight:600;max-width:760px}
 .paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .path{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:34px;position:relative;overflow:hidden}
 .path::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--acc),#ff6a1a00)}
@@ -130,6 +137,7 @@ tr:last-child td{border-bottom:0}
 footer{padding:30px 0 44px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:960px){
+ .flow{grid-template-columns:minmax(0,1fr)}
  .hero .wrap,.paths,.show,.grid,.steps,.job,.contact,.faqco,.two{grid-template-columns:minmax(0,1fr)}
  .nav nav{display:none}
  .hero .wrap{padding:56px 0 64px;gap:36px}
@@ -137,14 +145,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  section{padding:64px 0}
 }
 @media(max-width:520px){.nav .btn{display:none}#liveframe{height:520px}}
-@media(min-width:961px) and (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:961px) and (max-width:1100px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.demo{transition:none}.demo:hover{transform:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap nav">
   <a class="brand" href="/"><img src="assets/logo.svg" alt="REORK AI" width="182" height="32"></a>
-  <nav><a href="#start">Where to start</a><a href="#demos">Showroom</a><a href="#build">What we build</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
+  <nav><a href="#proof">Proof</a><a href="#start">Where to start</a><a href="#demos">Showroom</a><a href="#build">What we build</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
   <a class="btn" href="#contact">Tell us what you need</a>
 </div></header>
 
@@ -168,6 +176,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <p class="livenote">Live, with made-up sample data. Click around, type, break it. <a id="liveopen" href="demos/daily-report.html">Open full screen →</a></p>
   </div></div>
 </div></div>
+
+<section id="proof" class="proof"><div class="wrap">
+  <p class="eyebrow">Proof, not promises</p>
+  <h2>One person and AI, building real machines.</h2>
+  <p class="sub">Right now we are designing two of our own products with AI, from the first idea to parts coming off our own 3D printer. The details stay private for now. What we can show is how the work gets done.</p>
+  <ol class="flow">
+    <li><b>Idea</b><span>Described in plain words, the way you'd explain it in a shop.</span></li>
+    <li><b>3D design</b><span>Full 3D models with every part named, a viewer you can spin, and animated videos of how it runs inside.</span></li>
+    <li><b>Test printing</b><span>Parts printed at home and checked for fit, then the design is updated and printed again.</span></li>
+    <li><b>Cost</b><span>Parts lists with suppliers and cost estimates for making them in volume.</span></li>
+    <li><b>Business side</b><span>AI also helps plan the money, the marketing and the research.</span></li>
+  </ol>
+  <p class="proofline">If AI can take a physical product this far, it can take on the paperwork, reports and busywork in your business.</p>
+</div></section>
 
 <section id="start"><div class="wrap">
   <p class="eyebrow">Where to start</p>
@@ -221,7 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <p class="sub">Real work, running today. Private data is left out, and some products stay confidential.</p>
   <div class="built">
     <div class="job"><div><h3>A team of AI "brains"</h3><p>Separate memory systems for different areas of one business, plugged straight into ChatGPT and Claude.</p></div><ul><li>Each brain has its own database and its own door, so areas never mix.</li><li>One reads hundreds of scanned PDF pages and answers with the file and page number.</li><li>AI chats share a mailbox and pass work between each other.</li><li>Built-in guard: refuses to store passwords, keys or card numbers.</li></ul></div>
-    <div class="job"><div><h3>Talk-to-3D product design</h3><p>A confidential consumer product, designed from start to finish by describing it in plain words.</p></div><ul><li>Editable CAD model with about 100 named parts, plus a STEP file for any CAD program.</li><li>Interactive 3D viewer and animated videos of the inside workings.</li><li>Parts list with suppliers and cost estimates at 50 and 1,000 units.</li><li>An automatic checker confirms every release is complete.</li></ul></div>
+    <div class="job"><div><h3>Talk-to-3D product design</h3><p>Two confidential products, designed by describing them in plain words, now in test printing.</p></div><ul><li>Editable CAD model with about 100 named parts, plus a STEP file for any CAD program.</li><li>Interactive 3D viewer and animated videos of the inside workings.</li><li>Parts list with suppliers and cost estimates at 50 and 1,000 units.</li><li>An automatic checker confirms every release is complete.</li></ul></div>
     <div class="job"><div><h3>Self-running morning page</h3><p>The real version of the morning page in our showroom. It runs for our own business.</p></div><ul><li>Makes itself every morning at 5 AM on a free scheduler.</li><li>Puts what needs a look at the very top.</li><li>No AI bill and no buttons: it just shows up.</li></ul></div>
     <div class="job"><div><h3>Full system cleanup</h3><p>Years of messy files, databases, servers and old software, sorted.</p></div><ul><li>Cloud database cut from 578 MB to 321 MB, with about 148,000 rows backed up first.</li><li>Unused servers and scheduled jobs found and switched off.</li><li>Loose password files gathered into one locked folder.</li></ul></div>
   </div>
