@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>REORK AI | AI automation and custom AI systems for small businesses, Ontario</title>
-<meta name="description" content="REORK AI builds AI tools that do real work for small businesses: self-made morning reports, alert watchers, document assistants, AI memory systems and 3D product models. Fixed price. Ontario, Canada.">
+<title>REORK AI | Business systems and AI automation for small businesses, Ontario</title>
+<meta name="description" content="REORK AI builds systems that make your programs work together: new customers answered and followed up, jobs turned into invoices, messy information into clean sheets. Fixed price. Ontario, Canada.">
 <link rel="canonical" href="https://www.reorkai.com/">
 <link rel="icon" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0b">
 <meta property="og:type" content="website">
-<meta property="og:title" content="REORK AI: AI that does real work for small businesses">
+<meta property="og:title" content="REORK AI: we build systems that make your programs work together">
 <meta property="og:description" content="Morning reports that make themselves, alerts that watch your business, assistants that know your documents. Try the live demos.">
 <meta property="og:url" content="https://www.reorkai.com/">
 <meta property="og:image" content="https://www.reorkai.com/assets/daily-report.jpg">
@@ -82,6 +82,21 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:0 0 14px}
 .flow b{display:block;font-family:var(--head);font-stretch:112%;font-size:19px;margin-bottom:6px}
 .flow span{color:#c4c5ca;font-size:16px}
 .proofline{margin:30px 0 0;font-size:20px;font-weight:600;max-width:760px}
+.orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.order{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:12px;padding:28px}
+.order h3{font-size:22px;line-height:1.2;margin:0 0 14px}
+.order ol{list-style:none;margin:0 0 14px;padding:0}
+.order li{padding:9px 0;border-top:1px solid var(--line);color:#dedfe2}
+.order li b{color:var(--acc)}
+.order p{margin:0;color:var(--mute)}
+.orderline{margin:28px 0 0;font-size:19px;font-weight:600}
+.orderline a{color:var(--acc)}
+.systems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sys{background:#0f0f11e6;border:1px solid var(--line);border-radius:12px;padding:24px 26px}
+.sys h3{font-size:20px;margin:0 0 12px}
+.sys dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.sys dt{color:var(--acc);font-weight:700;font-size:14px;padding-top:2px}
+.sys dd{margin:0;color:#d2d3d7}
 .paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .path{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:34px;position:relative;overflow:hidden}
 .path::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--acc),#ff6a1a00)}
@@ -137,7 +152,8 @@ tr:last-child td{border-bottom:0}
 footer{padding:30px 0 44px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:960px){
- .flow{grid-template-columns:minmax(0,1fr)}
+ .flow,.orders,.systems{grid-template-columns:minmax(0,1fr)}
+ .sys dl{grid-template-columns:minmax(0,1fr)}
  .hero .wrap,.paths,.show,.grid,.steps,.job,.contact,.faqco,.two{grid-template-columns:minmax(0,1fr)}
  .nav nav{display:none}
  .hero .wrap{padding:56px 0 64px;gap:36px}
@@ -152,17 +168,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <body>
 <header class="top"><div class="wrap nav">
   <a class="brand" href="/"><img src="assets/logo.svg" alt="REORK AI" width="182" height="32"></a>
-  <nav><a href="#proof">Proof</a><a href="#start">Where to start</a><a href="#demos">Showroom</a><a href="#build">What we build</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
+  <nav><a href="#order">Systems to order</a><a href="#systems">Our systems</a><a href="#demos">Demos</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
   <a class="btn" href="#contact">Tell us what you need</a>
 </div></header>
 
 <main>
 <div class="hero carbon"><div class="wrap">
   <div>
-    <p class="eyebrow">AI automation for small businesses · Ontario, Canada</p>
-    <h1>AI that does <em>real work</em> for your business.</h1>
-    <p class="lead">Don't take our word for it. These tools are working right now. Try one. Then tell us your job in plain words and we tell you straight if we can build it.</p>
-    <div class="row"><a class="btn" href="#contact">Tell us what you need</a><a class="ghost" href="#demos">See all demos</a></div>
+    <p class="eyebrow">Business systems and AI automation · Ontario, Canada</p>
+    <h1>We build <em>systems</em> that make your programs work together.</h1>
+    <p class="lead">Your email, spreadsheets, invoices and AI tools pass the work along by themselves, and you only step in to say yes. We have built ten of these systems for our own business this year. Try a few on the right.</p>
+    <div class="row"><a class="btn" href="#contact">Tell us what you need</a><a class="ghost" href="#systems">See our systems</a></div>
     <div class="strip"><span><b>Fixed price</b> before work starts</span><span><b>You own it</b> on your accounts</span><span><b>100% online</b></span></div>
   </div>
   <div class="live" id="live">
@@ -177,6 +193,37 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div></div>
 </div></div>
 
+<section id="order"><div class="wrap">
+  <p class="eyebrow">Systems you can order</p>
+  <h2>The three systems small businesses ask for most.</h2>
+  <p class="sub">Each one connects the programs you already use, so the next step happens without anyone carrying it. Fixed price, agreed before we start.</p>
+  <div class="orders">
+    <div class="order"><h3>New customer in, answered and followed up</h3><ol><li><b>In:</b> a form, an email, a missed call or a message.</li><li><b>Done for you:</b> they get a reply, they're saved in your list, the right person is told.</li><li><b>Later:</b> a follow-up goes out if nobody answered.</li></ol><p>Nobody copies names into a list or forgets to call back.</p></div>
+    <div class="order"><h3>Job done, invoice out, payment chased</h3><ol><li><b>In:</b> the job details, entered once.</li><li><b>Done for you:</b> the invoice is made and waits for your yes.</li><li><b>Later:</b> who hasn't paid shows up in your morning report.</li></ol><p>No retyping the job, no lost invoices, no guessing who owes you.</p></div>
+    <div class="order"><h3>Messy information into one clean sheet</h3><ol><li><b>In:</b> receipts, PDFs, exports, lists that don't match.</li><li><b>Done for you:</b> doubles removed, details pulled out, everything in one sheet.</li><li><b>Later:</b> new files get added the same way.</li></ol><p>No more hours of copy and paste.</p></div>
+  </div>
+  <p class="orderline">Need something else connected? <a href="#contact">Tell us what you need</a> and we tell you straight if we can build it.</p>
+</div></section>
+
+<section id="demos"><div class="wrap">
+  <p class="eyebrow">The showroom</p>
+  <h2>Try them yourself. They're live.</h2>
+  <p class="sub">Each demo runs right in your browser with made-up sample data. Nothing you type leaves the page.</p>
+  <div class="show">
+    <a class="demo" href="demos/morning-page.html"><div class="shot"><img src="assets/morning-page.jpg" alt="Morning page for a sample bakery" loading="lazy" width="1200" height="750"></div><div class="txt"><h3>Morning page</h3><p>One page waiting for you every morning: what needs a look first, yesterday's orders, low stock, and what you're waiting on. Ours makes itself at 5 AM with nobody pressing a button.</p><span class="go">See the bakery sample →</span></div></a>
+    <a class="demo" href="demos/daily-report.html"><div class="shot"><img src="assets/daily-report.jpg" alt="Daily report demo" loading="lazy" width="1200" height="750"></div><div class="txt"><h3>Automatic daily report</h3><p>Messy orders with mixed-up dates and repeated lines go in. A clean one-page report comes out, with a list of what a person should check.</p><span class="go">Break the data and watch →</span></div></a>
+    <a class="demo" href="demos/alert-watcher.html"><div class="shot"><img src="assets/alert-watcher.jpg" alt="Alert watcher demo" loading="lazy" width="1200" height="750"></div><div class="txt"><h3>Alert watcher</h3><p>Watches the things you choose all day. Ignores short blips, and when something really goes wrong, sends one alert that says what to do.</p><span class="go">Play a shop's day →</span></div></a>
+    <a class="demo" href="demos/doc-assistant.html"><div class="shot"><img src="assets/doc-assistant.jpg" alt="Document assistant demo" loading="lazy" width="1200" height="750"></div><div class="txt"><h3>Document assistant</h3><p>Ask a question about your manuals, policies or price sheets. Get a plain answer and the exact page it came from. If it isn't there, it says so.</p><span class="go">Ask the sample manual →</span></div></a>
+  </div>
+</div></section>
+
+<section id="systems" class="carbon"><div class="wrap">
+  <p class="eyebrow">Our own systems</p>
+  <h2>Ten systems we built and run for our own business.</h2>
+  <p class="sub">Built in 2026 and running today. This is our own work, not customer work. Private data is left out, and our product designs stay confidential.</p>
+  <div class="systems"><div class="sys"><h3>Email alerts from two inboxes</h3><dl><dt>In</dt><dd>Two inboxes are checked three times a day.</dd><dt>Out</dt><dd>One short phone alert, only when something matters.</dd><dt>Nobody does by hand</dt><dd>Reading every email to find the important one.</dd></dl></div><div class="sys"><h3>Morning page</h3><dl><dt>In</dt><dd>Yesterday's numbers, waiting items and new files.</dd><dt>Out</dt><dd>One page ready at 5 AM, with what needs a look at the top.</dd><dt>Nobody does by hand</dt><dd>Pulling the day together by hand.</dd></dl></div><div class="sys"><h3>Invoicing</h3><dl><dt>In</dt><dd>The job details, entered once.</dd><dt>Out</dt><dd>A draft invoice and PDF that waits for a yes, then a number that never changes.</dd><dt>Nobody does by hand</dt><dd>Filling in invoice books and adding up tax.</dd></dl></div><div class="sys"><h3>Searchable archive of a year of AI chats</h3><dl><dt>In</dt><dd>299 old chats, read and sorted by topic.</dd><dt>Out</dt><dd>The facts pulled out and saved where each area can find them.</dd><dt>Nobody does by hand</dt><dd>Explaining the same things over and over.</dd></dl></div><div class="sys"><h3>AI chats that send each other mail</h3><dl><dt>In</dt><dd>A finished task in one AI chat.</dd><dt>Out</dt><dd>A mail to the next chat, which picks it up and answers.</dd><dt>Nobody does by hand</dt><dd>Copying and pasting between chats.</dd></dl></div><div class="sys"><h3>Separate AI memories</h3><dl><dt>In</dt><dd>Facts, records and history for each area of the business.</dd><dt>Out</dt><dd>A private memory that ChatGPT and Claude read before they answer.</dd><dt>Nobody does by hand</dt><dd>Re-telling the AI who you are and what you're working on.</dd></dl></div><div class="sys"><h3>Hand-offs between departments</h3><dl><dt>In</dt><dd>One step of a project finishes.</dd><dt>Out</dt><dd>The next department is told, and a daily research run saves its work by itself.</dd><dt>Nobody does by hand</dt><dd>Chasing who does what next.</dd></dl></div><div class="sys"><h3>Designs that move forward by themselves</h3><dl><dt>In</dt><dd>A new design version finishes.</dd><dt>Out</dt><dd>It gets checked and recorded automatically, ready to review.</dd><dt>Nobody does by hand</dt><dd>Keeping track of versions and files.</dd></dl></div><div class="sys"><h3>Job finder</h3><dl><dt>In</dt><dd>Public tender sites and job boards.</dd><dt>Out</dt><dd>New openings checked every day and screened.</dd><dt>Nobody does by hand</dt><dd>Searching job sites by hand.</dd></dl></div><div class="sys"><h3>One home page for everything</h3><dl><dt>In</dt><dd>Every system reports in once a day.</dd><dt>Out</dt><dd>One page with a green light per system and a short to-do list.</dd><dt>Nobody does by hand</dt><dd>Opening ten places to see if things are working.</dd></dl></div></div>
+</div></section>
+
 <section id="proof" class="proof"><div class="wrap">
   <p class="eyebrow">Proof, not promises</p>
   <h2>One person and AI, building real machines.</h2>
@@ -189,64 +236,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <li><b>Business side</b><span>AI also helps plan the money, the marketing and the research.</span></li>
   </ol>
   <p class="proofline">If AI can take a physical product this far, it can take on the paperwork, reports and busywork in your business.</p>
-</div></section>
-
-<section id="start"><div class="wrap">
-  <p class="eyebrow">Where to start</p>
-  <h2>New to AI, or ready for a full system?</h2>
-  <p class="sub">Both are fine. Most businesses start with one small job, see it work, then grow from there.</p>
-  <div class="paths">
-    <div class="path">
-      <h3>Just getting started</h3>
-      <p>You have heard about AI but don't know where it fits. We take one real task off your plate and get it running for you.</p>
-      <ul><li>Clean up a messy spreadsheet or customer list</li><li>Turn a pile of PDFs or forms into one tidy sheet</li><li>Set up a short report you get every morning</li><li>Then we show you how to use it, your way</li></ul>
-      <a class="btn" href="#contact">Start with one small job</a>
-    </div>
-    <div class="path">
-      <h3>Ready for a system</h3>
-      <p>You know what slows you down and want it handled for good. We design, build and connect the whole thing.</p>
-      <ul><li>A private AI memory for your business</li><li>Automation that runs on a schedule by itself</li><li>AI assistants that pass work to each other</li><li>3D product models from a conversation</li></ul>
-      <a class="ghost" href="#contact">Describe your system</a>
-    </div>
-  </div>
-</div></section>
-
-<section id="demos" class="carbon"><div class="wrap">
-  <p class="eyebrow">The showroom</p>
-  <h2>Try them yourself. They're live.</h2>
-  <p class="sub">Each demo runs right in your browser with made-up sample data. Nothing you type leaves the page.</p>
-  <div class="show">
-    <a class="demo" href="demos/morning-page.html"><div class="shot"><img src="assets/morning-page.jpg" alt="Morning page for a sample bakery" loading="lazy" width="1200" height="750"></div><div class="txt"><h3>Morning page</h3><p>One page waiting for you every morning: what needs a look first, yesterday's orders, low stock, and what you're waiting on. Ours makes itself at 5 AM with nobody pressing a button.</p><span class="go">See the bakery sample →</span></div></a>
-    <a class="demo" href="demos/daily-report.html"><div class="shot"><img src="assets/daily-report.jpg" alt="Daily report demo" loading="lazy" width="1200" height="750"></div><div class="txt"><h3>Automatic daily report</h3><p>Messy orders with mixed-up dates and repeated lines go in. A clean one-page report comes out, with a list of what a person should check.</p><span class="go">Break the data and watch →</span></div></a>
-    <a class="demo" href="demos/alert-watcher.html"><div class="shot"><img src="assets/alert-watcher.jpg" alt="Alert watcher demo" loading="lazy" width="1200" height="750"></div><div class="txt"><h3>Alert watcher</h3><p>Watches the things you choose all day. Ignores short blips, and when something really goes wrong, sends one alert that says what to do.</p><span class="go">Play a shop's day →</span></div></a>
-    <a class="demo" href="demos/doc-assistant.html"><div class="shot"><img src="assets/doc-assistant.jpg" alt="Document assistant demo" loading="lazy" width="1200" height="750"></div><div class="txt"><h3>Document assistant</h3><p>Ask a question about your manuals, policies or price sheets. Get a plain answer and the exact page it came from. If it isn't there, it says so.</p><span class="go">Ask the sample manual →</span></div></a>
-  </div>
-</div></section>
-
-<section id="build"><div class="wrap">
-  <p class="eyebrow">What we build</p>
-  <h2>If it's done on a computer, it can probably be a system.</h2>
-  <p class="sub">Built around the tools you already use: email, spreadsheets, Google Drive, ChatGPT, Claude and more.</p>
-  <div class="grid">
-    <div class="card"><span class="tag">Memory</span><h3>AI memory for your business</h3><p>One private place for your facts, records and history, so your AI assistant stops forgetting and stops asking the same questions.</p></div>
-    <div class="card"><span class="tag">Teamwork</span><h3>AI assistants that work together</h3><p>Your ChatGPT, Claude and other helpers share one mailbox and hand work to each other. You only step in to say yes or no.</p></div>
-    <div class="card"><span class="tag">Reports</span><h3>Reports that make themselves</h3><p>Daily or weekly pages built from your own files and numbers, on a schedule, in plain words.</p></div>
-    <div class="card"><span class="tag">Paperwork</span><h3>Forms, PDFs and spreadsheets</h3><p>Pull details out of documents and emails and put them where they belong. Type it once, or not at all.</p></div>
-    <div class="card"><span class="tag">Engineering</span><h3>3D models from a conversation</h3><p>Describe a product and get an editable 3D model, a viewer you can spin, animated videos, a parts list, cost estimates and drawings.</p></div>
-    <div class="card"><span class="tag">Cleanup</span><h3>Clean up the mess</h3><p>Files, cloud accounts, old software and servers sorted one area at a time. Everything backed up first. Nothing removed without your yes.</p></div>
-  </div>
-</div></section>
-
-<section id="work" class="carbon"><div class="wrap">
-  <p class="eyebrow">Built and running</p>
-  <h2>Systems we built in 2026</h2>
-  <p class="sub">Real work, running today. Private data is left out, and some products stay confidential.</p>
-  <div class="built">
-    <div class="job"><div><h3>A team of AI "brains"</h3><p>Separate memory systems for different areas of one business, plugged straight into ChatGPT and Claude.</p></div><ul><li>Each brain has its own database and its own door, so areas never mix.</li><li>One reads hundreds of scanned PDF pages and answers with the file and page number.</li><li>AI chats share a mailbox and pass work between each other.</li><li>Built-in guard: refuses to store passwords, keys or card numbers.</li></ul></div>
-    <div class="job"><div><h3>Talk-to-3D product design</h3><p>Two confidential products, designed by describing them in plain words, now in test printing.</p></div><ul><li>Editable CAD model with about 100 named parts, plus a STEP file for any CAD program.</li><li>Interactive 3D viewer and animated videos of the inside workings.</li><li>Parts list with suppliers and cost estimates at 50 and 1,000 units.</li><li>An automatic checker confirms every release is complete.</li></ul></div>
-    <div class="job"><div><h3>Self-running morning page</h3><p>The real version of the morning page in our showroom. It runs for our own business.</p></div><ul><li>Makes itself every morning at 5 AM on a free scheduler.</li><li>Puts what needs a look at the very top.</li><li>No AI bill and no buttons: it just shows up.</li></ul></div>
-    <div class="job"><div><h3>Full system cleanup</h3><p>Years of messy files, databases, servers and old software, sorted.</p></div><ul><li>Cloud database cut from 578 MB to 321 MB, with about 148,000 rows backed up first.</li><li>Unused servers and scheduled jobs found and switched off.</li><li>Loose password files gathered into one locked folder.</li></ul></div>
-  </div>
 </div></section>
 
 <section id="how"><div class="wrap">
