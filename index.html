@@ -151,6 +151,61 @@ tr:last-child td{border-bottom:0}
 .co p{color:#c9cace}
 footer{padding:30px 0 44px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* planner */
+.build{padding:48px 0 56px}
+.build h1{font-size:clamp(34px,5vw,58px);margin:.1em 0 .2em}
+.pl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;margin-top:22px;align-items:start}
+.pq,.pm,.result>div,.own>div{background:rgba(18,18,20,.92);border:1px solid var(--line);border-radius:14px;padding:22px}
+.qbar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qn{color:var(--mute);font-size:13px;margin:12px 0 4px}
+.qask{font-family:var(--head);font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 16px}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qbtn{font:600 16px Inter,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px 14px;text-align:left;cursor:pointer;min-height:58px;transition:border-color .15s,background .15s}
+.qbtn:hover{border-color:var(--acc)}
+.qbtn[aria-pressed="true"]{background:rgba(255,106,26,.16);border-color:var(--acc)}
+.qbtn[aria-pressed="true"]::after{content:" ✓";color:var(--acc)}
+.qnav{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}
+.qlink{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:8px 12px;font:500 14px Inter,sans-serif;cursor:pointer}.qlink:hover{color:var(--ink);border-color:var(--mute)}
+button.btn,button.ghost{cursor:pointer;font:inherit;font-weight:700}
+button.ghost{color:var(--ink);background:transparent}
+.result[hidden]{display:none}
+.btn[disabled]{opacity:.4;cursor:default}
+.pmhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--mute);font-size:14px}
+.map{display:flex;flex-direction:column;align-items:stretch;max-height:620px;overflow:auto;padding-right:4px}
+.node{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px 14px;animation:pop .35s ease;transition:box-shadow .3s,border-color .3s}
+.node small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.node b{font-size:16px}
+.node em{display:block;font-style:normal;color:#ffb37a;font-size:12px;margin-top:2px}
+.node.auto{border-color:var(--acc);background:linear-gradient(90deg,rgba(255,106,26,.18),rgba(255,106,26,.04))}
+.node.fixed{border-style:dashed}
+.node.on{border-color:var(--acc2);box-shadow:0 0 0 3px rgba(255,106,26,.45),0 0 26px rgba(255,106,26,.35)}
+.link{position:relative;margin-left:22px;border-left:2px solid var(--acc);padding:6px 0 6px 14px;min-height:22px;font-size:12px;color:var(--mute)}
+.link::after{content:"";position:absolute;left:-6px;bottom:-2px;border:5px solid transparent;border-top:6px solid var(--acc)}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.log{margin:14px 0 0;padding-left:20px;max-height:180px;overflow:auto;color:var(--ink);font-size:14px}
+.log:empty{display:none}.log li{margin:4px 0;animation:pop .3s ease}.log li:last-child{color:var(--acc2)}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.result .wide{grid-column:1/-1}
+.result h3,.own h3{margin:0 0 10px;font-family:var(--head)}
+.tier small{color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.tier b{display:block;font-family:var(--head);font-size:24px;margin-top:6px}
+.tier strong{display:block;font-family:var(--head);font-size:46px;color:var(--acc);line-height:1.1}
+.tier>span{color:var(--mute)}.tier p{color:var(--mute);font-size:14px}
+.conn{list-style:none;padding:0;margin:0}.conn li{padding:6px 0;border-bottom:1px solid var(--line)}
+.conn .yes span{color:#8fd19e}.conn .chk span,.ownout .chk{color:#ffb37a}
+.fees{width:100%;border-collapse:collapse;font-size:14px}.fees th,.fees td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.fees th{color:var(--mute);font-weight:600}.fees a{color:var(--ink)}
+.fine{color:var(--mute);font-size:13px}
+.build textarea{width:100%;box-sizing:border-box;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:15px Inter,sans-serif;margin:6px 0 10px}
+.own{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;margin-top:22px}
+.ownout{margin-top:12px;font-size:14px}.mini{width:100%;border-collapse:collapse;margin:6px 0 10px}.mini th,.mini td{padding:6px;border-bottom:1px solid var(--line);text-align:left}.mini .sum td{font-weight:700}
+.cleanlist{padding-left:20px}
+.build h1 em,.hero h2 em{font-style:normal;color:var(--acc)}
+.build .lead{font-size:19px;color:#cfd0d4;max-width:640px;margin:0}
+.hero h2{font-size:clamp(30px,3.6vw,44px);margin:.1em 0 .3em}
+@media(max-width:960px){.pl,.result,.own{grid-template-columns:1fr}.map{max-height:none}}
+@media(max-width:420px){.qopts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.node,.log li{animation:none}}
+@media print{header.top,.hero,#order,#demos,#systems,#proof,#how,#contact,#faq,footer,.own,.pq,#play,.row,#pnote,label,#sendmsg{display:none!important}body,.carbon,.build{background:#fff!important;color:#000}.pm,.result>div{border-color:#999;background:#fff}.node,.node.auto{background:#fff;color:#000}.tier strong{color:#000}}
 @media(max-width:960px){
  .flow,.orders,.systems{grid-template-columns:minmax(0,1fr)}
  .sys dl{grid-template-columns:minmax(0,1fr)}
@@ -168,17 +223,50 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <body>
 <header class="top"><div class="wrap nav">
   <a class="brand" href="/"><img src="assets/logo.svg" alt="REORK AI" width="182" height="32"></a>
-  <nav><a href="#order">Systems to order</a><a href="#systems">Our systems</a><a href="#demos">Demos</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
-  <a class="btn" href="#contact">Tell us what you need</a>
+  <nav><a href="#build">Build yours</a><a href="#order">Systems to order</a><a href="#systems">Our systems</a><a href="#demos">Demos</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
+  <a class="btn" href="#build">Build your system</a>
 </div></header>
 
 <main>
-<div class="hero carbon"><div class="wrap">
+<section id="build" class="build carbon"><div class="wrap">
+  <p class="eyebrow">Free system planner · Takes 1 minute</p>
+  <h1>Build your <em>system</em>. Right here.</h1>
+  <p class="lead">Tap what you use. Your system draws itself. Press run to watch a made-up job go through it, then see the price.</p>
+  <div class="pl">
+    <div class="pq" id="q" aria-live="polite"></div>
+    <div class="pm">
+      <div class="pmhead"><span id="count">0 programs</span><button class="btn" id="play" type="button" disabled>▶ Run it</button></div>
+      <div class="map" id="map"></div>
+      <ol class="log" id="log" aria-live="polite"></ol>
+    </div>
+  </div>
+
+  <div class="result" id="result" hidden>
+    <div class="tier"><small>Rough estimate</small><b id="tname"></b><strong id="tprice"></strong><span><span id="tdays"></span> · <span id="tsize"></span></span><p>Fixed price agreed before we start. Prices in US dollars, taxes extra. We confirm after one short email.</p></div>
+    <div><h3>Your connections</h3><ul class="conn" id="conn"></ul><p class="fine">"Can be connected" means the company offers a way for other software to plug in. "We'd check this first" means we look before we promise.</p></div>
+    <div class="wide"><h3>Accounts you would need</h3>
+      <table class="fees"><thead><tr><th>Account</th><th>To start</th><th>Later, if you grow</th></tr></thead><tbody id="fees"></tbody></table>
+      <p class="fine">Fees checked on each company's own page on December 28, 2026. They can change. The system runs in your own accounts, so you pay them directly, not us.</p>
+      <label class="fine" for="pnote">Anything else we should know? (optional)</label>
+      <textarea id="pnote" rows="2" placeholder="e.g. 2 trucks, about 30 jobs a month"></textarea>
+      <div class="row"><button class="btn" id="send" type="button">Send my plan to REORK AI</button><button class="ghost" id="copy" type="button">Copy plan</button><button class="ghost" id="print" type="button">Print or save as PDF</button></div>
+      <p class="fine" id="sendmsg">Opens your own email app with the plan filled in. Nothing is sent until you press send there.</p>
+    </div>
+  </div>
+
+  <div class="own">
+    <div><h3>Try it on your own lines</h3><p class="fine">Paste a job or a messy list. It turns into something clean on your screen. It stays in your browser and goes nowhere.</p>
+      <div class="row"><button class="qlink" type="button" data-sample="Kitchen floor: 120 x 4.50|Grout 6 at 18|Labour 6 x 65|Haul away 1 @ 80">Sample job</button><button class="qlink" type="button" data-sample="sam lee, sam@maple.ca|BOB  SMITH ,bob@shop.com|Sam Lee, sam@maple.ca|anna k, anna@k.ca">Sample messy list</button></div></div>
+    <div><textarea id="own" rows="5" placeholder="Kitchen floor: 120 x 4.50&#10;Labour 6 x 65"></textarea><button class="btn" id="owngo" type="button">Clean it up</button><div id="ownout" class="ownout"></div></div>
+  </div>
+</div></section>
+
+<div class="hero"><div class="wrap">
   <div>
-    <p class="eyebrow">Business systems and AI automation · Ontario, Canada</p>
-    <h1>We build <em>systems</em> that make your programs work together.</h1>
-    <p class="lead">Your email, spreadsheets, invoices and AI tools pass the work along by themselves, and you only step in to say yes. We have built ten of these systems for our own business this year. Try a few on the right.</p>
-    <div class="row"><a class="btn" href="#contact">Tell us what you need</a><a class="ghost" href="#systems">See our systems</a></div>
+    <p class="eyebrow">Systems we built</p>
+    <h2>We build <em>systems</em> that make your programs work together.</h2>
+    <p class="lead">Your programs pass the work along. You only say yes. Try a few here.</p>
+    <div class="row"><a class="btn" href="#build">Build yours</a><a class="ghost" href="#systems">See our systems</a></div>
     <div class="strip"><span><b>Fixed price</b> before work starts</span><span><b>You own it</b> on your accounts</span><span><b>100% online</b></span></div>
   </div>
   <div class="live" id="live">
@@ -321,5 +409,6 @@ tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(t=>t.setAttribute('
 document.querySelector('.tabs').addEventListener('keydown',e=>{const i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');const n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n===null)return;const t=tabs[(n+tabs.length)%tabs.length];t.focus();t.click()});
 }
 </script>
+<script src="assets/planner.js" defer></script>
 </body>
 </html>
